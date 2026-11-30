@@ -77,7 +77,7 @@ Si el correo ya existe, el backend responde `409 EMAIL_ALREADY_IN_USE`.
 ## Salas (Lobby)
 
 - **Crear sala:** `POST /salas/crearSala` con `{ modoJuego, creadorId, capacidadMaxima }`. Los límites de
-  jugadores son los de `SalaService`: Solo 3, SixSeven y Stop99 de 2 a 6.
+  jugadores son los de `SalaService`: Solo 3, SixSeven y Stop99 de 2 a 4 (el máximo del Game Engine).
 - **Sala de espera:** consulta `GET /salas/salaById/{id}` y `GET /salas/participantes/{id}` cada 3 segundos
   (el Lobby no tiene WebSocket).
   - **Unirse a sala:** `POST /salas/unirseSala` con `{ codigo, usuarioId }`. El código (6 caracteres, sin O, 0,
