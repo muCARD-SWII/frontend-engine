@@ -47,6 +47,15 @@ export function leaveRoom(salaId, usuarioId) {
   return deleteRequest(`${BASE}/salirSala/${encodeURIComponent(salaId)}?${userParam(usuarioId)}`);
 }
 
+/**
+ * DELETE /salas/salirSalaActiva?usuarioId= → 204 sin cuerpo
+ * Saca al usuario de la sala activa en la que esté (en espera o en curso), sin saber cuál.
+ * No hace nada si no está en ninguna.
+ */
+export function leaveActiveRoom(usuarioId) {
+  return deleteRequest(`${BASE}/salirSalaActiva?${userParam(usuarioId)}`);
+}
+
 /** POST /salas/unirseSala — body { codigo, usuarioId, apodo? } → 200 SalaRespuestaDTO (el jugador entra "No listo") */
 export function joinRoom({ codigo, usuarioId, apodo }) {
   return postJson(`${BASE}/unirseSala`, { codigo, usuarioId, apodo });

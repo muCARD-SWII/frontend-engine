@@ -6,7 +6,8 @@ import HomePage from './pages/HomePage/HomePage.jsx';
 import GamePage from './pages/GamePage/GamePage.jsx';
 import StatsPage from './pages/StatsPage/StatsPage.jsx';
 import RulesPage from './pages/RulesPage/RulesPage.jsx';
-import { hasValidSession } from './services/authStorage.js';
+import { getStoredUser, hasValidSession } from './services/authStorage.js';
+import { leaveRoom } from './services/lobbyService.js';
 import { clearCurrentGame, getCurrentGame, saveCurrentGame } from './services/gameStorage.js';
 import { clearCurrentRoomId } from './services/roomStorage.js';
 
@@ -38,6 +39,11 @@ export default function App() {
   };
 
   const exitGame = () => {
+    // Avisa al Lobby que el jugador dejó la sala (gameId = id de la sala). Normalmente ya lo libera
+    // el evento de Kafka, pero si la mesa no llegó a conectarse (o Kafka no está) quedaría atrapado
+    // en la sala EN_CURSO. Si la sala ya terminó o ya no está en ella, el error se ignora.
+    const userId = getStoredUser()?.userId;
+    if (game && userId) leaveRoom(game.gameId, userId).catch(() => {});
     clearCurrentGame();
     clearCurrentRoomId();
     setGame(null);

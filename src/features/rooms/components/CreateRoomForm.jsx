@@ -3,6 +3,7 @@ import Button from '../../../components/Button/Button.jsx';
 import { CloseIcon } from '../../../components/Icons/Icons.jsx';
 import ModeSelector from './ModeSelector.jsx';
 import PlayerCountStepper from './PlayerCountStepper.jsx';
+import ActiveRoomAlert from './ActiveRoomAlert.jsx';
 import { useCreateRoom } from '../hooks/useCreateRoom.js';
 import { clampPlayers, describePlayerRange, getGameMode } from '../utils/gameModes.js';
 import './RoomPanel.css';
@@ -19,7 +20,7 @@ const DEFAULT_PLAYERS = 3;
 export default function CreateRoomForm({ userId, userName, onCreated, onClose }) {
   const [modeId, setModeId] = useState(DEFAULT_MODE);
   const [players, setPlayers] = useState(DEFAULT_PLAYERS);
-  const { submit, loading, error } = useCreateRoom();
+  const { submit, loading, error, inActiveRoom } = useCreateRoom();
   const mode = getGameMode(modeId);
 
   const handleModeChange = (nextId) => {
@@ -27,11 +28,14 @@ export default function CreateRoomForm({ userId, userName, onCreated, onClose })
     setPlayers((current) => clampPlayers(getGameMode(nextId), current));
   };
 
-  const handleSubmit = async (event) => {
-    event.preventDefault();
-    if (loading) return;
+  const create = async () => {
     const room = await submit({ modoJuego: modeId, creadorId: userId, capacidadMaxima: players, apodo: userName });
     if (room) onCreated?.(room);
+  };
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    if (!loading) create();
   };
 
   return (
@@ -65,7 +69,9 @@ export default function CreateRoomForm({ userId, userName, onCreated, onClose })
         />
       </section>
 
-      {error && (
+      {inActiveRoom && <ActiveRoomAlert userId={userId} actionLabel="crear esta" onLeft={create} />}
+
+      {error && !inActiveRoom && (
         <p className="room-panel__alert" role="alert">
           {error}
         </p>

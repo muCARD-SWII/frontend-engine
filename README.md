@@ -104,7 +104,10 @@ servir y se muestra el nuevo (`newRecoveryCode`) para que el usuario lo guarde.
     I ni 1) se normaliza a mayúsculas antes de enviarlo.
 - **Marcar como listo** (jugadores que se unieron): `PUT /salas/marcarListo/{id}?usuarioId=`.
 - **Iniciar partida:** `POST /salas/iniciarPartida/{id}?usuarioId=` (solo el creador, con todos listos).
-- **Salir / abandonar:** `DELETE /salas/salirSala/{id}?usuarioId=`.
+- **Salir / abandonar:** `DELETE /salas/salirSala/{id}?usuarioId=`. También se llama al dejar la mesa de una
+  partida (por si el evento de Kafka no llega) y, al cerrar sesión, `DELETE /salas/salirSalaActiva?usuarioId=`.
+- **"El usuario ya está en una sala activa":** crear sala y unirse a sala muestran el botón "Salir de esa sala…",
+  que usa `DELETE /salas/salirSalaActiva?usuarioId=` y vuelve a intentar.
 
 ## Partidas (Game Engine)
 

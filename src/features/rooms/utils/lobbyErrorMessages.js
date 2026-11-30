@@ -10,3 +10,7 @@ export function getLobbyErrorMessage(error, fallback = 'Ocurrió un error. Inté
   if (error.status >= 500) return 'El servidor de salas tuvo un problema. Inténtalo de nuevo en un momento.';
   return fallback;
 }
+/** 409 "El usuario ya está en una sala activa": el Lobby todavía lo cuenta dentro de otra sala. */
+export function isAlreadyInRoomError(error) {
+  return error?.status === 409 && /sala activa/i.test(error.body?.mensaje ?? '');
+}

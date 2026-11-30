@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Button from '../../../components/Button/Button.jsx';
 import { CloseIcon } from '../../../components/Icons/Icons.jsx';
+import ActiveRoomAlert from './ActiveRoomAlert.jsx';
 import { useJoinRoom } from '../hooks/useJoinRoom.js';
 import { normalizeRoomCode, ROOM_CODE_LENGTH, validateRoomCode } from '../utils/roomCode.js';
 import './RoomPanel.css';
@@ -14,7 +15,7 @@ import './JoinRoomForm.css';
 export default function JoinRoomForm({ userId, userName, onJoined, onClose }) {
   const [code, setCode] = useState('');
   const [fieldError, setFieldError] = useState('');
-  const { submit, loading, error, clearError } = useJoinRoom();
+  const { submit, loading, error, inActiveRoom, clearError } = useJoinRoom();
   const inputRef = useRef(null);
 
   useEffect(() => {
@@ -38,11 +39,15 @@ export default function JoinRoomForm({ userId, userName, onJoined, onClose }) {
       return;
     }
 
+    join();
+  };
+
+  const join = async () => {
     const room = await submit({ codigo: code, usuarioId: userId, apodo: userName });
     if (room) onJoined?.(room);
   };
 
-  const message = fieldError || error;
+  const message = fieldError || (inActiveRoom ? '' : error);
 
   return (
     <form className="room-panel join-room" onSubmit={handleSubmit} noValidate>
@@ -85,6 +90,8 @@ export default function JoinRoomForm({ userId, userName, onJoined, onClose }) {
           {message || `${ROOM_CODE_LENGTH} caracteres, sin importar mayúsculas o minúsculas.`}
         </p>
       </section>
+
+      {inActiveRoom && <ActiveRoomAlert userId={userId} actionLabel="unirme a esta" onLeft={join} />}
 
       <Button type="submit" variant="primary" loading={loading}>
         {loading ? 'Uniéndote…' : 'Unirse a sala'}
