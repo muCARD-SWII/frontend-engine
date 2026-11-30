@@ -116,7 +116,7 @@ export default function HomePage({ onLoggedOut, onGameStarted, onOpenStats, onOp
               <TableIllustration />
             </div>
             <div className="home-page__profile">
-              <ProfileChip name={userName} />
+              <ProfileChip name={userName} onClick={onOpenStats} />
             </div>
           </>
         )}

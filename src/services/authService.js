@@ -24,6 +24,17 @@ export function register({ email, password, nickname }) {
 }
 
 /**
+ * Login con Google contra identity-auth-service.
+ * Endpoint: POST /auth/google
+ * Body:     { idToken }  (credencial que entrega Google Identity Services)
+ * 200:      { token, user, needsPasswordSetup? }  (needsPasswordSetup: cuenta nueva creada solo con Google)
+ * 401:      { code: "INVALID_GOOGLE_TOKEN", message }
+ */
+export function loginWithGoogle(idToken) {
+  return postJson(`${IDENTITY_API_URL}/auth/google`, { idToken });
+}
+
+/**
  * Logout contra identity-auth-service (stateless: el servidor no guarda sesiones).
  * Endpoint: POST /auth/logout
  * Header:   Authorization: Bearer <token>

@@ -1,0 +1,29 @@
+.google-button {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* El botón de Google es un iframe; se centra y ocupa el ancho del formulario. */
+.google-button__slot {
+  display: flex;
+  justify-content: center;
+  min-height: 44px;
+}
+
+.google-button__slot--busy {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.google-button__note,
+.google-button__error {
+  margin: 0;
+  font-size: 13px;
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+.google-button__error {
+  color: var(--color-error);
+}

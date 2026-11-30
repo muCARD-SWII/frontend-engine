@@ -10,7 +10,14 @@ import { clearCurrentGame, getCurrentGame, saveCurrentGame } from './services/ga
 import { clearCurrentRoomId } from './services/roomStorage.js';
 
 // Navegación simple entre pantallas (sin librería de rutas por ahora).
-const SCREENS = { LOGIN: 'login', REGISTER: 'register', HOME: 'home', GAME: 'game', STATS: 'stats', RULES: 'rules' };
+const SCREENS = {
+  LOGIN: 'login',
+  REGISTER: 'register',
+  HOME: 'home',
+  GAME: 'game',
+  STATS: 'stats',
+  RULES: 'rules',
+};
 
 function initialScreen() {
   if (!hasValidSession()) return SCREENS.LOGIN;
@@ -55,7 +62,9 @@ export default function App() {
     );
   }
   if (screen === SCREENS.REGISTER) {
-    return <RegisterPage onGoToLogin={() => setScreen(SCREENS.LOGIN)} />;
+    return (
+      <RegisterPage onGoToLogin={() => setScreen(SCREENS.LOGIN)} onLoginSuccess={() => setScreen(SCREENS.HOME)} />
+    );
   }
   return (
     <LoginPage

@@ -10,3 +10,7 @@ export const GAME_ENGINE_WS_URL = trimSlash(import.meta.env.VITE_GAME_ENGINE_WS_
 //  - "dev": token de desarrollo dev:<userId>:<apodo> (sin seguridad, solo para pruebas)
 //  - "jwt": el JWT de identity-auth-service
 export const GAME_AUTH_MODE = import.meta.env.VITE_GAME_AUTH_MODE === 'jwt' ? 'jwt' : 'dev';
+
+// Client ID de OAuth de Google (el mismo GOOGLE_CLIENT_ID de identity-auth-service).
+// Vacío = el botón "Continuar con Google" se muestra deshabilitado.
+export const GOOGLE_CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID || '';

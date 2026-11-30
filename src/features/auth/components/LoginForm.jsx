@@ -13,9 +13,10 @@ import './AuthForm.css';
  *
  * Props opcionales (para cuando existan las demás pantallas):
  *  - onSuccess(session): se llama con { token, user } tras iniciar sesión.
- *  - onForgotPassword, onCreateAccount, onGoogleLogin: acciones de los enlaces/botones secundarios.
+ *  - onForgotPassword, onCreateAccount: acciones de los enlaces secundarios.
+ *  - El botón de Google también llama a onSuccess(session) al entrar.
  */
-export default function LoginForm({ onSuccess, onForgotPassword, onCreateAccount, onGoogleLogin }) {
+export default function LoginForm({ onSuccess, onForgotPassword, onCreateAccount }) {
   const [values, setValues] = useState({ email: '', password: '' });
   const [fieldErrors, setFieldErrors] = useState({});
   const { submit, loading, error, session } = useLogin();
@@ -113,7 +114,7 @@ export default function LoginForm({ onSuccess, onForgotPassword, onCreateAccount
         <Divider>o continúa con</Divider>
       </div>
 
-      <GoogleButton onClick={onGoogleLogin} disabled={loading} />
+      <GoogleButton onSuccess={onSuccess} disabled={loading} />
 
       <p className="auth-form__footer">
         ¿Primera vez en muCARD?{' '}

@@ -27,6 +27,7 @@ Otros comandos: `npm run build` (compila a `dist/`) y `npm run preview` (sirve l
 | `VITE_LOBBY_API_URL`      | `http://localhost:8082` | URL base del Lobby (salas-service)                                                                    |
 | `VITE_GAME_ENGINE_WS_URL` | `ws://localhost:8000`   | URL del WebSocket del Game Engine                                                                     |
 | `VITE_GAME_AUTH_MODE`     | `dev`                   | Igual que `AUTH_MODE` del Game Engine: `dev` (token `dev:<userId>:<apodo>`) o `jwt` (JWT de Identity) |
+| `VITE_GOOGLE_CLIENT_ID`   | (vacío)                 | Client ID de OAuth de Google (el mismo `GOOGLE_CLIENT_ID` de Identity). Vacío = botón deshabilitado   |
 
 ## Estructura
 
@@ -71,6 +72,13 @@ Usa `POST {VITE_IDENTITY_API_URL}/auth/login` con `{ email, password }`.
 La respuesta `{ token, user }` se guarda en `localStorage` (`mucard.token`, `mucard.user`).
 El token es un JWT RS256 que expira en 1 hora; para rutas protegidas se envía como
 `Authorization: Bearer <token>`.
+
+## Login con Google
+
+El botón oficial de Google (Google Identity Services) entrega un ID token que se envía a
+`POST /auth/google` con `{ idToken }`; la respuesta `{ token, user }` se guarda igual que en el login.
+Requiere `VITE_GOOGLE_CLIENT_ID` (Client ID "Aplicación web" con `http://localhost:5173` en
+"Orígenes de JavaScript autorizados"). Funciona en las pantallas de login y registro.
 
 ## Registro
 

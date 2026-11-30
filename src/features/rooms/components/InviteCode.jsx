@@ -2,6 +2,27 @@ import { useEffect, useState } from 'react';
 import { CheckIcon, CopyIcon } from '../../../components/Icons/Icons.jsx';
 import './InviteCode.css';
 
+/**
+ * Copia texto al portapapeles. navigator.clipboard solo existe en https o en localhost;
+ * si se abre la app por la IP de la red (http://192.168...), se usa el método antiguo.
+ */
+async function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    await navigator.clipboard.writeText(text);
+    return;
+  }
+  const textarea = document.createElement('textarea');
+  textarea.value = text;
+  textarea.setAttribute('readonly', '');
+  textarea.style.position = 'fixed';
+  textarea.style.opacity = '0';
+  document.body.appendChild(textarea);
+  textarea.select();
+  const ok = document.execCommand('copy');
+  document.body.removeChild(textarea);
+  if (!ok) throw new Error('copy failed');
+}
+
 /** Caja con el código de invitación de la sala y un botón para copiarlo. */
 export default function InviteCode({ code }) {
   const [status, setStatus] = useState('idle'); // 'idle' | 'copied' | 'failed'
@@ -14,7 +35,7 @@ export default function InviteCode({ code }) {
 
   const handleCopy = async () => {
     try {
-      await navigator.clipboard.writeText(code);
+      await copyText(code);
       setStatus('copied');
     } catch {
       setStatus('failed');

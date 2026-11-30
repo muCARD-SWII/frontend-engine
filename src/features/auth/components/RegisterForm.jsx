@@ -17,7 +17,7 @@ const FIELD_ORDER = ['nickname', 'email', 'password', 'confirmPassword'];
  * Props opcionales:
  *  - onSuccess(result): se llama con { token, user, recoveryCode } tras crear la cuenta.
  *  - onGoToLogin: acción del enlace "Inicia sesión".
- *  - onGoogleLogin: acción del botón de Google.
+ *  - onGoogleLogin(session): se llama si entra con el botón de Google.
  */
 export default function RegisterForm({ onSuccess, onGoToLogin, onGoogleLogin }) {
   const [values, setValues] = useState(INITIAL_VALUES);
@@ -148,7 +148,7 @@ export default function RegisterForm({ onSuccess, onGoToLogin, onGoogleLogin }) 
         <Divider>o regístrate con</Divider>
       </div>
 
-      <GoogleButton onClick={onGoogleLogin} disabled={loading} />
+      <GoogleButton onSuccess={onGoogleLogin} disabled={loading} />
 
       <p className="auth-form__footer">
         ¿Ya tienes cuenta?{' '}
