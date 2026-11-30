@@ -87,6 +87,13 @@ La respuesta `201` trae `{ token, user, recoveryCode }`: la sesión se guarda ig
 `recoveryCode` (6 dígitos) se muestra una sola vez para que el usuario lo guarde.
 Si el correo ya existe, el backend responde `409 EMAIL_ALREADY_IN_USE`.
 
+## Recuperar contraseña
+
+"¿Olvidaste tu contraseña?" (en el login) abre un formulario con correo, código de recuperación
+(el de 6 dígitos que se mostró al registrarse), nueva contraseña y confirmación.
+Usa `POST /auth/recover` con `{ email, codeId, newPassword }`. Si sale bien, el código usado deja de
+servir y se muestra el nuevo (`newRecoveryCode`) para que el usuario lo guarde.
+
 ## Salas (Lobby)
 
 - **Crear sala:** `POST /salas/crearSala` con `{ modoJuego, creadorId, capacidadMaxima }`. Los límites de

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import LoginPage from './pages/LoginPage/LoginPage.jsx';
 import RegisterPage from './pages/RegisterPage/RegisterPage.jsx';
+import ForgotPasswordPage from './pages/ForgotPasswordPage/ForgotPasswordPage.jsx';
 import HomePage from './pages/HomePage/HomePage.jsx';
 import GamePage from './pages/GamePage/GamePage.jsx';
 import StatsPage from './pages/StatsPage/StatsPage.jsx';
@@ -13,6 +14,7 @@ import { clearCurrentRoomId } from './services/roomStorage.js';
 const SCREENS = {
   LOGIN: 'login',
   REGISTER: 'register',
+  FORGOT_PASSWORD: 'forgot-password',
   HOME: 'home',
   GAME: 'game',
   STATS: 'stats',
@@ -61,6 +63,9 @@ export default function App() {
       />
     );
   }
+  if (screen === SCREENS.FORGOT_PASSWORD) {
+    return <ForgotPasswordPage onGoToLogin={() => setScreen(SCREENS.LOGIN)} />;
+  }
   if (screen === SCREENS.REGISTER) {
     return (
       <RegisterPage onGoToLogin={() => setScreen(SCREENS.LOGIN)} onLoginSuccess={() => setScreen(SCREENS.HOME)} />
@@ -69,6 +74,7 @@ export default function App() {
   return (
     <LoginPage
       onCreateAccount={() => setScreen(SCREENS.REGISTER)}
+      onForgotPassword={() => setScreen(SCREENS.FORGOT_PASSWORD)}
       onLoginSuccess={() => setScreen(SCREENS.HOME)}
     />
   );

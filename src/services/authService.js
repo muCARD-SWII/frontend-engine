@@ -35,6 +35,17 @@ export function loginWithGoogle(idToken) {
 }
 
 /**
+ * Recuperar contraseña con el código de recuperación (el que se mostró al registrarse).
+ * Endpoint: POST /auth/recover
+ * Body:     { email, codeId, newPassword }  (codeId = el código de 6 dígitos)
+ * 200:      { user, newRecoveryCode }  (el código usado deja de servir; se entrega uno nuevo)
+ * 400:      { code: "INVALID_RECOVERY_CODE" }   404: { code: "USER_NOT_FOUND" }
+ */
+export function recoverPassword({ email, code, newPassword }) {
+  return postJson(`${IDENTITY_API_URL}/auth/recover`, { email, codeId: code, newPassword });
+}
+
+/**
  * Logout contra identity-auth-service (stateless: el servidor no guarda sesiones).
  * Endpoint: POST /auth/logout
  * Header:   Authorization: Bearer <token>
