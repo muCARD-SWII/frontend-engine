@@ -54,7 +54,7 @@ export default function GameScreen({
   winnerSubtitle,
   onExit,
 }) {
-  const { status, closeCode, leaving, table, players, myId, mode, finished, gameOver, nameOf } = session;
+  const { status, closeCode, closeReason, leaving, table, players, myId, mode, finished, gameOver, nameOf } = session;
   const amOut = mode === 'ELIMINATED' || mode === 'LEFT';
 
   // ---------- Conexión cerrada o todavía sin datos ----------
@@ -65,6 +65,7 @@ export default function GameScreen({
         <div className="game-screen__message">
           <h1>No se pudo abrir la partida</h1>
           <p>{FINAL_CLOSE_CODES[closeCode] ?? 'La conexión con la partida se cerró.'}</p>
+          {closeReason && <p className="game-screen__detail">Detalle del servidor: {closeReason}</p>}
           <Button variant="primary" onClick={onExit}>
             Volver al inicio
           </Button>

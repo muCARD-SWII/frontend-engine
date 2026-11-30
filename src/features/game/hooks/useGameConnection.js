@@ -23,6 +23,8 @@ export function useGameConnection({ gameId, token, onEvent, onError }) {
   const [view, setView] = useState(null);
   const [status, setStatus] = useState('connecting');
   const [closeCode, setCloseCode] = useState(null);
+  // Motivo que manda el servidor (mensaje "error" sin commandId) justo antes de cerrar la conexión.
+  const [closeReason, setCloseReason] = useState('');
   const [pendingCommandId, setPendingCommandId] = useState(null);
 
   const wsRef = useRef(null);
@@ -63,6 +65,7 @@ export function useGameConnection({ gameId, token, onEvent, onError }) {
         } else if (msg.type === 'event') {
           handlersRef.current.onEvent?.(msg);
         } else if (msg.type === 'error') {
+          if (!msg.commandId && msg.message) setCloseReason(msg.message);
           if (msg.commandId && msg.commandId === pendingRef.current) clearPending();
           handlersRef.current.onError?.(msg);
         }
@@ -119,5 +122,5 @@ export function useGameConnection({ gameId, token, onEvent, onError }) {
   /** Abandona la partida (LEAVE_GAME). El servidor responde cerrando la conexión con 1000. */
   const leave = useCallback(() => sendCommand('LEAVE_GAME') !== null, [sendCommand]);
 
-  return { view, status, closeCode, pendingCommandId, sendCommand, leave };
+  return { view, status, closeCode, closeReason, pendingCommandId, sendCommand, leave };
 }

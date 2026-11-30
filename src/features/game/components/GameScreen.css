@@ -86,6 +86,16 @@
   color: var(--color-text-muted);
 }
 
+.game-screen__message .game-screen__detail {
+  max-width: 520px;
+  padding: 10px 14px;
+  border: 1px solid var(--color-surface-border);
+  border-radius: 10px;
+  background: var(--color-surface-deep);
+  font-size: 13px;
+  word-break: break-word;
+}
+
 .game-screen__message .btn {
   width: auto;
   min-width: 220px;
