@@ -3,15 +3,17 @@ import './TextField.css';
 
 /**
  * Campo de texto con etiqueta, acción opcional junto a la etiqueta,
- * elemento al final del input (p. ej. botón de ojo) y mensaje de error.
+ * elemento al final del input (p. ej. botón de ojo), texto de ayuda y mensaje de error.
+ * Si hay error, se muestra en lugar del texto de ayuda.
  */
 const TextField = forwardRef(function TextField(
-  { label, labelAction = null, endAdornment = null, error = '', id, ...inputProps },
+  { label, labelAction = null, endAdornment = null, hint = '', error = '', id, ...inputProps },
   ref,
 ) {
   const autoId = useId();
   const inputId = id || autoId;
-  const errorId = `${inputId}-error`;
+  const messageId = `${inputId}-message`;
+  const message = error || hint;
 
   return (
     <div className="field">
@@ -27,14 +29,14 @@ const TextField = forwardRef(function TextField(
           id={inputId}
           className="field__input"
           aria-invalid={error ? 'true' : undefined}
-          aria-describedby={error ? errorId : undefined}
+          aria-describedby={message ? messageId : undefined}
           {...inputProps}
         />
         {endAdornment}
       </div>
-      {error && (
-        <p className="field__error" id={errorId}>
-          {error}
+      {message && (
+        <p className={error ? 'field__error' : 'field__hint'} id={messageId}>
+          {message}
         </p>
       )}
     </div>

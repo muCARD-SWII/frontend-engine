@@ -1,14 +1,15 @@
-import AuthHero from '../../features/auth/components/AuthHero.jsx';
+import { useEffect } from 'react';
+import AuthLayout from '../../features/auth/components/AuthLayout.jsx';
 import LoginForm from '../../features/auth/components/LoginForm.jsx';
-import './LoginPage.css';
 
-export default function LoginPage() {
+export default function LoginPage({ onCreateAccount }) {
+  useEffect(() => {
+    document.title = 'muCARD · Iniciar sesión';
+  }, []);
+
   return (
-    <main className="login-page">
-      <AuthHero />
-      <section className="login-page__panel">
-        <LoginForm />
-      </section>
-    </main>
+    <AuthLayout>
+      <LoginForm onCreateAccount={onCreateAccount} />
+    </AuthLayout>
   );
 }

@@ -8,13 +8,11 @@
 }
 
 .auth-hero__illustration {
+  flex: 1;
   display: flex;
+  align-items: center;
   justify-content: flex-start;
-  margin: 82px 0 0 50px;
-}
-
-.auth-hero__copy {
-  margin-top: auto;
+  margin: 24px 0 40px 50px;
 }
 
 .auth-hero__title {
@@ -63,6 +61,7 @@
   }
 
   .auth-hero__illustration {
+    flex: none;
     justify-content: center;
     margin: 20px 0 8px;
   }

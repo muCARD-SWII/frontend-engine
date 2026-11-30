@@ -3,10 +3,10 @@ import TextField from '../../../components/TextField/TextField.jsx';
 import PasswordField from '../../../components/PasswordField/PasswordField.jsx';
 import Button from '../../../components/Button/Button.jsx';
 import Divider from '../../../components/Divider/Divider.jsx';
-import { GoogleIcon } from '../../../components/Icons/Icons.jsx';
+import GoogleButton from './GoogleButton.jsx';
 import { useLogin } from '../hooks/useLogin.js';
 import { validateLogin } from '../utils/validateLogin.js';
-import './LoginForm.css';
+import './AuthForm.css';
 
 /**
  * Formulario de inicio de sesión conectado a POST /auth/login de identity-auth-service.
@@ -54,13 +54,13 @@ export default function LoginForm({ onSuccess, onForgotPassword, onCreateAccount
   };
 
   return (
-    <div className="login-form">
-      <header className="login-form__header">
-        <h1 className="login-form__title">Inicia sesión</h1>
-        <p className="login-form__subtitle">Entra para elegir modo de juego y ver tu perfil.</p>
+    <div className="auth-form">
+      <header className="auth-form__header">
+        <h1 className="auth-form__title">Inicia sesión</h1>
+        <p className="auth-form__subtitle">Entra para elegir modo de juego y ver tu perfil.</p>
       </header>
 
-      <form className="login-form__form" onSubmit={handleSubmit} noValidate>
+      <form className="auth-form__form" onSubmit={handleSubmit} noValidate>
         <TextField
           ref={emailRef}
           label="Correo electrónico"
@@ -86,20 +86,20 @@ export default function LoginForm({ onSuccess, onForgotPassword, onCreateAccount
           error={fieldErrors.password}
           disabled={loading}
           labelAction={
-            <button type="button" className="login-form__link" onClick={onForgotPassword}>
+            <button type="button" className="auth-form__link" onClick={onForgotPassword}>
               ¿Olvidaste tu contraseña?
             </button>
           }
         />
 
         {error && (
-          <div className="login-form__alert login-form__alert--error" role="alert">
+          <div className="auth-form__alert auth-form__alert--error" role="alert">
             {error}
           </div>
         )}
 
         {session && !error && (
-          <div className="login-form__alert login-form__alert--success" role="status">
+          <div className="auth-form__alert auth-form__alert--success" role="status">
             ¡Hola, {session.user?.nickname}! Iniciaste sesión correctamente.
           </div>
         )}
@@ -109,17 +109,15 @@ export default function LoginForm({ onSuccess, onForgotPassword, onCreateAccount
         </Button>
       </form>
 
-      <div className="login-form__divider">
+      <div className="auth-form__divider">
         <Divider>o continúa con</Divider>
       </div>
 
-      <Button variant="light" icon={<GoogleIcon />} onClick={onGoogleLogin} disabled={loading}>
-        Continuar con Google
-      </Button>
+      <GoogleButton onClick={onGoogleLogin} disabled={loading} />
 
-      <p className="login-form__footer">
+      <p className="auth-form__footer">
         ¿Primera vez en muCARD?{' '}
-        <button type="button" className="login-form__link login-form__link--strong" onClick={onCreateAccount}>
+        <button type="button" className="auth-form__link auth-form__link--strong" onClick={onCreateAccount}>
           Crear una cuenta
         </button>
       </p>

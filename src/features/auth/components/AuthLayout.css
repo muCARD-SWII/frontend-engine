@@ -1,0 +1,23 @@
+.auth-layout {
+  display: grid;
+  grid-template-columns: 53fr 47fr; /* 680 / 600 px en el diseño de 1280 px */
+  min-height: 100vh;
+}
+
+.auth-layout__panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 32px;
+  background: var(--color-bg-panel);
+}
+
+@media (max-width: 960px) {
+  .auth-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-layout__panel {
+    padding: 36px 20px 48px;
+  }
+}
