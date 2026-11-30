@@ -53,12 +53,13 @@ src/
 ├── features/game/              # Piezas comunes de las mesas: conexión WebSocket, avisos, turnos, rivales
 ├── features/stop99/            # Mesa de Stop99 (cartas, mesa central, mano y reglas de ayuda)
 ├── features/solo/              # Mesa de Solo (cartas de colores, mazo y pila, mano, selector de color)
-├── features/stats/             # Panel de Estadísticas (resumen, por modo y últimas partidas)
+├── features/stats/             # Estadísticas: tarjetas, por modo, últimas partidas y pestañas
 ├── features/sixseven/          # Mesa de SixSeven (cartas, asientos con cartas visibles, marcador, Freeze/Resta)
 └── pages/
     ├── LoginPage/              # pantalla de inicio de sesión
     ├── RegisterPage/           # pantalla de registro
     ├── HomePage/               # inicio: menú + panel (mesa, crear sala, sala de espera)
+    ├── StatsPage/              # página de estadísticas del jugador
     └── GamePage/               # partida en curso (Stop99, Solo y SixSeven)
 ```
 
@@ -107,9 +108,12 @@ Si el correo ya existe, el backend responde `409 EMAIL_ALREADY_IN_USE`.
 
 ## Estadísticas
 
-- **Panel "Estadísticas"** del menú: partidas jugadas, victorias, derrotas, % de victorias, racha actual,
-  mejor racha, resumen por modo de juego y últimas partidas.
-- Usa `GET /estadisticas/{userId}` y `GET /estadisticas/{userId}/historial?limite=10` del Lobby.
+- **Página "Estadísticas"** (opción del menú; "Volver al inicio" regresa al menú). Pestañas **General**,
+  **Solo**, **SixSeven** y **Stop99**: las tarjetas (partidas jugadas, victorias, % de victorias, racha actual
+  y mejor racha) y las últimas partidas cambian según la pestaña; "Por modo de juego" resalta el modo elegido.
+- **Últimas partidas:** modo, resultado (Ganó / Perdió / Abandonó), posición, puntos (SixSeven) y fecha.
+  "Ver más partidas" carga 10 más, hasta 50.
+- Usa `GET /estadisticas/{userId}` y `GET /estadisticas/{userId}/historial?modo=&limite=` del Lobby.
 - El Lobby las calcula con las partidas terminadas que el Game Engine publica en Kafka (`GameFinished`):
   victoria = quedar en la posición 1; abandonar o ser eliminado cuenta como derrota; la racha cuenta
   victorias seguidas. Solo cuentan las partidas jugadas con el Game Engine en `MESSAGING=kafka`.

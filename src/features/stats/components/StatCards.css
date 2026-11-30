@@ -1,0 +1,91 @@
+.stat-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 140px;
+  padding: 22px 20px 20px;
+  border: 1px solid var(--color-surface-border);
+  border-radius: 14px;
+  background: var(--color-surface);
+}
+
+.stat-card--streak {
+  border-color: var(--color-accent);
+  background: #20244f;
+}
+
+.stat-card__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.stat-card--streak .stat-card__label {
+  color: var(--color-text);
+}
+
+.stat-card--streak .stat-card__label svg {
+  color: var(--color-accent);
+}
+
+.stat-card__value {
+  font-family: var(--font-display);
+  font-size: 48px;
+  line-height: 1.05;
+  color: var(--color-text);
+}
+
+.stat-card__value--wins {
+  color: var(--color-success);
+}
+
+.stat-card__value--streak {
+  color: var(--color-accent);
+}
+
+.stat-card__detail {
+  margin-top: auto;
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.stat-card__meter {
+  height: 8px;
+  margin-top: auto;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--color-surface-deep);
+}
+
+.stat-card__meter-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-accent);
+  transition: width 0.3s ease;
+}
+
+@media (max-width: 900px) {
+  .stat-cards {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .stat-card {
+    min-height: 120px;
+    padding: 16px;
+  }
+
+  .stat-card__value {
+    font-size: 40px;
+  }
+}

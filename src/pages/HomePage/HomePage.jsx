@@ -6,7 +6,6 @@ import ProfileChip from '../../features/home/components/ProfileChip.jsx';
 import CreateRoomForm from '../../features/rooms/components/CreateRoomForm.jsx';
 import JoinRoomForm from '../../features/rooms/components/JoinRoomForm.jsx';
 import WaitingRoom from '../../features/rooms/components/WaitingRoom.jsx';
-import StatsPanel from '../../features/stats/components/StatsPanel.jsx';
 import ConfirmDialog from '../../components/ConfirmDialog/ConfirmDialog.jsx';
 import { LogOutIcon } from '../../components/Icons/Icons.jsx';
 import { useLogout } from '../../features/auth/hooks/useLogout.js';
@@ -20,7 +19,6 @@ const PANELS = {
   CREATE_ROOM: 'create-room',
   JOIN_ROOM: 'join-room',
   WAITING_ROOM: 'waiting-room',
-  STATS: 'stats',
 };
 
 /**
@@ -28,8 +26,9 @@ const PANELS = {
  * El panel derecho muestra la mesa decorativa, "Crear sala", "Unirse a sala" o la sala de espera.
  * onLoggedOut: se llama cuando el usuario confirma el cierre de sesión.
  * onGameStarted({ gameId, mode }): la sala pasó a EN_CURSO y hay que abrir la mesa.
+ * onOpenStats: abre la página de Estadísticas.
  */
-export default function HomePage({ onLoggedOut, onGameStarted }) {
+export default function HomePage({ onLoggedOut, onGameStarted, onOpenStats }) {
   const [user] = useState(getStoredUser);
   const [roomId, setRoomId] = useState(getCurrentRoomId);
   const [panel, setPanel] = useState(() => (getCurrentRoomId() ? PANELS.WAITING_ROOM : PANELS.TABLE));
@@ -59,8 +58,7 @@ export default function HomePage({ onLoggedOut, onGameStarted }) {
 
   const handleMenuSelect = (option) => {
     if (option === 'stats') {
-      setMenuSelection(option);
-      setPanel(PANELS.STATS);
+      onOpenStats?.();
       return;
     }
     const target = { create: PANELS.CREATE_ROOM, join: PANELS.JOIN_ROOM }[option];
@@ -129,13 +127,6 @@ export default function HomePage({ onLoggedOut, onGameStarted }) {
 
         {panel === PANELS.JOIN_ROOM && (
           <JoinRoomForm userId={user?.userId} userName={userName} onJoined={enterRoom} onClose={() => setPanel(PANELS.TABLE)} />
-        )}
-
-        {panel === PANELS.STATS && (
-          <StatsPanel
-            userId={user?.userId}
-            onClose={() => setPanel(roomId ? PANELS.WAITING_ROOM : PANELS.TABLE)}
-          />
         )}
 
         {panel === PANELS.WAITING_ROOM && roomId && (

@@ -1,0 +1,187 @@
+.stats-page {
+  min-height: 100vh;
+  background: var(--color-bg-panel);
+}
+
+/* ---------- Barra superior ---------- */
+.stats-page__topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 70px;
+  padding: 12px 24px;
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.stats-page__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* abanico del login (420 x 280) al 10 % */
+.stats-page__fan {
+  position: relative;
+  width: 42px;
+  height: 30px;
+}
+
+.stats-page__fan .card-fan {
+  transform: scale(0.1);
+  transform-origin: top left;
+}
+
+.stats-page__fan .playing-card {
+  box-shadow: none;
+}
+
+.stats-page__brand-name {
+  font-family: var(--font-display);
+  font-size: 22px;
+  color: var(--color-text);
+}
+
+.stats-page__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--color-surface-border);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--color-text);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+.stats-page__back:hover {
+  border-color: var(--color-accent);
+}
+
+.stats-page__back:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Contenido ---------- */
+.stats-page__content {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 34px 24px 48px;
+}
+
+.stats-page__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 26px;
+}
+
+.stats-page__title-group {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.stats-page__avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  font-family: var(--font-display);
+  font-size: 24px;
+  color: #ffffff;
+}
+
+.stats-page__title {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--color-text);
+}
+
+.stats-page__subtitle {
+  margin: 2px 0 0;
+  font-size: 15px;
+  color: var(--color-text-muted);
+}
+
+.stats-page__grid > * {
+  min-width: 0; /* la tabla de partidas se desplaza dentro de su caja en vez de ensanchar la página */
+}
+
+.stats-page__grid {
+  display: grid;
+  grid-template-columns: 362px minmax(0, 1fr);
+  align-items: start;
+  gap: 18px;
+  margin-top: 24px;
+}
+
+.stats-page__message {
+  color: var(--color-text-muted);
+}
+
+.stats-page__error {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  color: var(--color-error);
+}
+
+.stats-page__error p {
+  margin: 0;
+}
+
+.stats-page__error .btn {
+  width: auto;
+  min-width: 160px;
+  height: 44px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .stats-page__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .stats-page__topbar {
+    padding: 10px 16px;
+  }
+
+  .stats-page__back span {
+    display: none;
+  }
+
+  .stats-page__back {
+    width: 44px;
+    justify-content: center;
+    padding: 0;
+  }
+
+  .stats-page__content {
+    padding: 24px 16px 40px;
+  }
+
+  .stats-page__header .mode-tabs {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .stats-page__header .mode-tabs__tab {
+    flex: 1;
+    padding: 0 10px;
+  }
+}
