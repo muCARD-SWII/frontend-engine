@@ -3,13 +3,14 @@ import Button from '../../components/Button/Button.jsx';
 import GameTopBar from '../../features/game/components/GameTopBar.jsx';
 import Stop99Game from '../../features/stop99/components/Stop99Game.jsx';
 import SoloGame from '../../features/solo/components/SoloGame.jsx';
+import SixSevenGame from '../../features/sixseven/components/SixSevenGame.jsx';
 import { getGameMode } from '../../features/rooms/utils/gameModes.js';
 import { getStoredUser } from '../../services/authStorage.js';
 import './GamePage.css';
 
 /**
  * Pantalla de la partida. game: { gameId, mode } (gameId = id de la sala del Lobby).
- * Stop99 y Solo tienen mesa; SixSeven todavía muestra un aviso.
+ * Cada modo de juego tiene su mesa (Stop99, Solo y SixSeven).
  */
 export default function GamePage({ game, onExit }) {
   const [user] = useState(getStoredUser);
@@ -24,6 +25,9 @@ export default function GamePage({ game, onExit }) {
   }
   if (game.mode === 'SOLO' && user) {
     return <SoloGame gameId={game.gameId} user={user} onExit={onExit} />;
+  }
+  if (game.mode === 'SIXSEVEN' && user) {
+    return <SixSevenGame gameId={game.gameId} user={user} onExit={onExit} />;
   }
 
   return (

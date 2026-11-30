@@ -35,6 +35,9 @@ function defaultSeatStatus(player, isTurn) {
  * session: resultado de useGameSession
  * banner: { tone, text } · board / hand: contenido propio del juego
  * seatStatus(player, isTurn) y describeTurn(player, position): textos opcionales del juego
+ * renderSeat(player, { isTurn, color }): asiento propio del juego (por defecto OpponentSeat)
+ * side: panel lateral propio del juego (por defecto "Próximos turnos")
+ * rankingDetail(playerId): texto extra en el resultado final (p. ej. los puntos)
  * winnerSubtitle: texto bajo "¡Ganaste!"
  */
 export default function GameScreen({
@@ -45,6 +48,9 @@ export default function GameScreen({
   hand,
   seatStatus = defaultSeatStatus,
   describeTurn,
+  renderSeat,
+  side,
+  rankingDetail,
   winnerSubtitle,
   onExit,
 }) {
@@ -106,6 +112,7 @@ export default function GameScreen({
   const ranking = (gameOver?.results ?? []).map((r) => ({
     ...r,
     name: r.playerId === myId ? `${nameOf(r.playerId)} (tú)` : nameOf(r.playerId),
+    detail: rankingDetail?.(r.playerId),
   }));
 
   return (
@@ -125,14 +132,14 @@ export default function GameScreen({
 
           {opponents.map((player, i) => {
             const isTurn = !finished && player.status === 'ACTIVE' && player.playerId === table.currentTurn;
+            const color = seatColor(players, player.playerId);
             return (
               <div key={player.playerId} className={`game-screen__seat game-screen__seat--${areas[i] ?? 'top'}`}>
-                <OpponentSeat
-                  player={player}
-                  color={seatColor(players, player.playerId)}
-                  isTurn={isTurn}
-                  statusText={seatStatus(player, isTurn)}
-                />
+                {renderSeat ? (
+                  renderSeat(player, { isTurn, color })
+                ) : (
+                  <OpponentSeat player={player} color={color} isTurn={isTurn} statusText={seatStatus(player, isTurn)} />
+                )}
               </div>
             );
           })}
@@ -142,13 +149,15 @@ export default function GameScreen({
         </main>
 
         <div className="game-screen__side">
-          <TurnQueue
-            players={players}
-            currentTurn={finished ? null : table.currentTurn}
-            direction={table.direction}
-            myId={myId}
-            describe={describeQueue}
-          />
+          {side ?? (
+            <TurnQueue
+              players={players}
+              currentTurn={finished ? null : table.currentTurn}
+              direction={table.direction ?? 1}
+              myId={myId}
+              describe={describeQueue}
+            />
+          )}
         </div>
       </div>
 

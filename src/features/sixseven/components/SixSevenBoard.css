@@ -1,0 +1,120 @@
+.ss-board {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 40px;
+  width: 100%;
+  max-width: 520px;
+  min-height: 210px;
+  padding: 22px 48px;
+  border: 1px solid var(--color-surface-border);
+  border-radius: 999px;
+  background: var(--color-surface);
+}
+
+.ss-board__slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.ss-board__caption {
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.ss-board__deck {
+  position: relative;
+  width: 96px;
+  height: 130px;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  transition: transform 0.15s ease;
+}
+
+.ss-board__deck-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.ss-board__deck-layer--2 {
+  top: 3px;
+  left: 4px;
+}
+
+.ss-board__deck-layer--3 {
+  top: 6px;
+  left: 8px;
+}
+
+.ss-board__deck--active {
+  cursor: pointer;
+}
+
+.ss-board__deck--active .ss-board__deck-layer:last-child {
+  box-shadow: 0 0 0 3px var(--color-accent), 0 10px 20px rgba(5, 7, 20, 0.45);
+}
+
+.ss-board__deck--active:hover:not(:disabled) {
+  transform: translateY(-6px);
+}
+
+.ss-board__deck:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 6px;
+}
+
+.ss-board__info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+}
+
+.ss-board__label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.ss-board__round {
+  font-family: var(--font-display);
+  font-size: 72px;
+  line-height: 1;
+  color: var(--color-text);
+}
+
+.ss-board__target {
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.ss-board__turn {
+  margin-top: 8px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--color-surface-deep);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+@media (max-width: 640px) {
+  .ss-board {
+    gap: 18px;
+    min-height: 0;
+    padding: 18px;
+    border-radius: 28px;
+  }
+
+  .ss-board__round {
+    font-size: 52px;
+  }
+}

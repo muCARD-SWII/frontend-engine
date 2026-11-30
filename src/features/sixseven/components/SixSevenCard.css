@@ -1,0 +1,95 @@
+.ss-card {
+  --card-w: 76px;
+  --card-h: 108px;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: var(--card-w);
+  height: var(--card-h);
+  border: calc(var(--card-w) * 0.04) solid #f4f5fb;
+  border-radius: calc(var(--card-w) * 0.12);
+  box-shadow: 0 10px 20px rgba(5, 7, 20, 0.4);
+  font-family: var(--font-display);
+  color: #ffffff;
+}
+
+.ss-card--sm {
+  --card-w: 34px;
+  --card-h: 48px;
+  box-shadow: 0 4px 8px rgba(5, 7, 20, 0.4);
+}
+
+.ss-card__big {
+  font-size: calc(var(--card-w) * 0.46);
+  line-height: 1;
+}
+
+.ss-card__label {
+  font-size: calc(var(--card-w) * 0.15);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.ss-card--sm .ss-card__label {
+  display: none;
+}
+
+.ss-card__icon {
+  width: calc(var(--card-w) * 0.42);
+  height: calc(var(--card-w) * 0.42);
+}
+
+.ss-card__icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* ---- Tipos ---- */
+.ss-card--number {
+  background: #f4f5fb;
+  color: var(--color-text-dark);
+}
+
+.ss-card--plus-n {
+  background: var(--card-green);
+}
+
+.ss-card--times-n {
+  background: var(--card-orange);
+  color: var(--color-text-dark);
+}
+
+.ss-card--minus {
+  background: var(--card-red);
+}
+
+.ss-card--freeze {
+  background: #4fb3e8;
+  color: var(--color-text-dark);
+}
+
+.ss-card--second-chance {
+  background: #9b6bdf;
+}
+
+/* Carta recién robada */
+.ss-card--fresh {
+  animation: ss-card-in 0.35s ease-out;
+}
+
+@keyframes ss-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(-14px) scale(0.9);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ss-card--fresh {
+    animation: none;
+  }
+}

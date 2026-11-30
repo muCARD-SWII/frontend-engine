@@ -1,0 +1,70 @@
+.ss-seat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  max-width: 200px;
+}
+
+.ss-seat__header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ss-seat__avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font-family: var(--font-display);
+  font-size: 13px;
+  color: #ffffff;
+}
+
+.ss-seat__name {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.ss-seat__score {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+.ss-seat__status {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.ss-seat__status--turn {
+  color: var(--color-accent);
+}
+
+.ss-seat__status--stood {
+  color: var(--color-success);
+}
+
+.ss-seat__status--frozen {
+  color: #4fb3e8;
+}
+
+.ss-seat__status--busted,
+.ss-seat__status--left {
+  color: var(--color-danger);
+}
+
+.ss-seat--left .ss-seat__header {
+  opacity: 0.5;
+}
+
+.ss-seat__cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}

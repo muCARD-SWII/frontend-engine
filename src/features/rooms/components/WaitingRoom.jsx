@@ -8,7 +8,7 @@ import './RoomPanel.css';
 import './WaitingRoom.css';
 
 // Modos que ya tienen mesa de juego en el frontend.
-const MODES_WITH_TABLE = new Set(['STOP99', 'SOLO']);
+const MODES_WITH_TABLE = new Set(['STOP99', 'SOLO', 'SIXSEVEN']);
 const hasTable = (mode) => MODES_WITH_TABLE.has(mode);
 
 /** Para el creador: explica qué falta para poder iniciar la partida. */

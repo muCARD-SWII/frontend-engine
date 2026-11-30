@@ -28,6 +28,7 @@ export default function GameOverDialog({ open, title, subtitle, ranking = [], on
               <li key={row.playerId} className={row.position === 1 ? 'game-over__row game-over__row--winner' : 'game-over__row'}>
                 <span className="game-over__position">{row.position}°</span>
                 <span className="game-over__name">{row.name}</span>
+                {row.detail && <span className="game-over__detail">{row.detail}</span>}
               </li>
             ))}
           </ol>

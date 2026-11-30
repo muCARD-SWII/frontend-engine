@@ -52,11 +52,12 @@ src/
 ├── features/game/              # Piezas comunes de las mesas: conexión WebSocket, avisos, turnos, rivales
 ├── features/stop99/            # Mesa de Stop99 (cartas, mesa central, mano y reglas de ayuda)
 ├── features/solo/              # Mesa de Solo (cartas de colores, mazo y pila, mano, selector de color)
+├── features/sixseven/          # Mesa de SixSeven (cartas, asientos con cartas visibles, marcador, Freeze/Resta)
 └── pages/
     ├── LoginPage/              # pantalla de inicio de sesión
     ├── RegisterPage/           # pantalla de registro
     ├── HomePage/               # inicio: menú + panel (mesa, crear sala, sala de espera)
-    └── GamePage/               # partida en curso (Stop99 y Solo)
+    └── GamePage/               # partida en curso (Stop99, Solo y SixSeven)
 ```
 
 ## Login
@@ -96,5 +97,8 @@ Si el correo ya existe, el backend responde `409 EMAIL_ALREADY_IN_USE`.
 - **Solo:** `PLAY_CARD` (`{ cardId }`, y `{ cardId, chosenColor }` en los comodines), `DRAW_CARD`, `PASS_TURN`
   (tras robar) y `CALL_SOLO` (al quedar con una carta; si se termina sin cantar, el servidor hace robar 2).
   Las cartas jugables se resaltan según la carta de la pila y el color actual.
+- **SixSeven:** `DRAW_CARD` (robar), `STAND` (plantarse), `USE_FREEZE` y `USE_MINUS` con `{ targetPlayerId }`.
+  Las cartas de todos son públicas; se muestra el puntaje que sumarías al plantarte (números y +n, por cada ×n)
+  y un marcador con el avance hacia la meta de puntos.
 - **Abandonar:** envía `LEAVE_GAME`; el servidor cierra la conexión y se vuelve al inicio.
 - Si se corta la conexión se reintenta sola; si recargas la página vuelves a la mesa.

@@ -64,3 +64,9 @@
 .game-over__name {
   font-weight: 600;
 }
+
+.game-over__detail {
+  margin-left: auto;
+  font-weight: 700;
+  color: var(--color-text-muted);
+}
