@@ -1,4 +1,5 @@
 import { cardLabel } from './stop99Rules.js';
+import { describeCommonEvent } from '../../game/utils/commonEvents.js';
 
 const ELIMINATION_REASONS = {
   OVER_99: { me: 'te pasaste de 99', other: 'se pasó de 99' },
@@ -35,15 +36,7 @@ export function describeStop99Event(event, { nameOf, myId }) {
       if (isMe) return { text: `Quedaste eliminado${reason ? `: ${reason.me}` : ''}.`, tone: 'danger' };
       return { text: `${who} quedó eliminado${reason ? `: ${reason.other}` : ''}.`, tone: 'danger' };
     }
-    case 'PLAYER_LEFT':
-      return { text: `${who} abandonó la partida.`, tone: 'warning' };
-    case 'PLAYER_DISCONNECTED':
-      return isMe ? null : { text: `${who} se desconectó.`, tone: 'warning' };
-    case 'PLAYER_RECONNECTED':
-      return isMe ? null : { text: `${who} volvió a la partida.`, tone: 'success' };
-    case 'TURN_CHANGED':
-      return isMe ? { text: '¡Es tu turno!', tone: 'warning' } : null;
     default:
-      return null;
+      return describeCommonEvent(event, { nameOf, myId });
   }
 }

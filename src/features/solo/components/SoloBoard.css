@@ -1,0 +1,140 @@
+.solo-board {
+  display: grid;
+  grid-template-columns: auto auto auto;
+  align-items: center;
+  justify-content: center;
+  gap: 36px;
+  width: 100%;
+  max-width: 560px;
+  min-height: 220px;
+  padding: 22px 44px;
+  border: 1px solid var(--color-surface-border);
+  border-radius: 999px;
+  background: var(--color-surface);
+}
+
+.solo-board__slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.solo-board__caption {
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+/* Mazo: tres reversos desplazados */
+.solo-board__deck {
+  position: relative;
+  width: 96px;
+  height: 130px;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  transition: transform 0.15s ease;
+}
+
+.solo-board__deck-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.solo-board__deck-layer--2 {
+  top: 3px;
+  left: 4px;
+}
+
+.solo-board__deck-layer--3 {
+  top: 6px;
+  left: 8px;
+}
+
+.solo-board__deck--active {
+  cursor: pointer;
+}
+
+.solo-board__deck--active .solo-board__deck-layer:last-child {
+  box-shadow: 0 0 0 3px var(--color-accent), 0 10px 20px rgba(5, 7, 20, 0.45);
+}
+
+.solo-board__deck--active:hover:not(:disabled) {
+  transform: translateY(-6px);
+}
+
+.solo-board__deck:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 6px;
+}
+
+.solo-board__top {
+  transform: rotate(-5deg);
+}
+
+/* Color actual */
+.solo-board__color {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.solo-board__color-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.solo-board__color-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--color-surface-deep);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.solo-board__color-dot {
+  width: 14px;
+  height: 14px;
+  border: 2px solid #f4f5fb;
+  border-radius: 50%;
+}
+
+.solo-board__color-chip--red .solo-board__color-dot {
+  background: var(--card-red);
+}
+
+.solo-board__color-chip--blue .solo-board__color-dot {
+  background: var(--card-blue);
+}
+
+.solo-board__color-chip--green .solo-board__color-dot {
+  background: var(--card-green);
+}
+
+.solo-board__color-chip--yellow .solo-board__color-dot {
+  background: var(--card-yellow);
+}
+
+@media (max-width: 640px) {
+  .solo-board {
+    grid-template-columns: auto auto;
+    gap: 16px 24px;
+    min-height: 0;
+    padding: 18px;
+    border-radius: 28px;
+  }
+
+  .solo-board__color {
+    grid-column: 1 / -1;
+  }
+}

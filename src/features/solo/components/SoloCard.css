@@ -1,0 +1,167 @@
+.solo-card {
+  --card-w: 84px;
+  --card-h: 124px;
+  position: relative;
+  display: block;
+  flex: none;
+  width: var(--card-w);
+  height: var(--card-h);
+  padding: 0;
+  border: calc(var(--card-w) * 0.04) solid #f4f5fb;
+  border-radius: calc(var(--card-w) * 0.12);
+  box-shadow: 0 12px 22px rgba(5, 7, 20, 0.45);
+  font-family: var(--font-display);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease, filter 0.15s ease;
+}
+
+.solo-card--lg {
+  --card-w: 100px;
+  --card-h: 146px;
+}
+
+/* ---- Colores ---- */
+.solo-card--red {
+  background: var(--card-red);
+  color: var(--card-red);
+}
+
+.solo-card--blue {
+  background: var(--card-blue);
+  color: var(--card-blue);
+}
+
+.solo-card--green {
+  background: var(--card-green);
+  color: var(--card-green);
+}
+
+.solo-card--yellow {
+  background: var(--card-yellow);
+  color: var(--card-yellow-ink);
+}
+
+.solo-card--wild {
+  background: var(--card-black);
+  color: #ffffff;
+}
+
+/* ---- Cara ---- */
+.solo-card__corner {
+  position: absolute;
+  top: calc(var(--card-w) * 0.06);
+  left: calc(var(--card-w) * 0.09);
+  display: grid;
+  place-items: center;
+  width: calc(var(--card-w) * 0.2);
+  height: calc(var(--card-w) * 0.2);
+  font-size: calc(var(--card-w) * 0.17);
+  line-height: 1;
+  color: #ffffff;
+}
+
+.solo-card__corner svg {
+  width: 100%;
+  height: 100%;
+}
+
+.solo-card__oval {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: calc(var(--card-w) * 0.66);
+  height: calc(var(--card-h) * 0.72);
+  border-radius: 50%;
+  background: var(--card-face);
+  transform: translate(-50%, -50%) rotate(14deg);
+}
+
+/* Comodines: óvalo con los cuatro colores */
+.solo-card__oval--wheel {
+  background: conic-gradient(
+    var(--card-red) 0 25%,
+    var(--card-blue) 0 50%,
+    var(--card-yellow) 0 75%,
+    var(--card-green) 0 100%
+  );
+}
+
+.solo-card__symbol {
+  display: grid;
+  place-items: center;
+  width: calc(var(--card-w) * 0.5);
+  height: calc(var(--card-w) * 0.5);
+  font-size: calc(var(--card-w) * 0.42);
+  line-height: 1;
+  transform: rotate(-14deg);
+}
+
+.solo-card__symbol svg {
+  width: 100%;
+  height: 100%;
+}
+
+.solo-card--wild .solo-card__symbol {
+  color: #ffffff;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.45);
+}
+
+.solo-card__mini-wheel {
+  width: 80%;
+  height: 80%;
+  border-radius: 50%;
+  background: conic-gradient(
+    var(--card-red) 0 25%,
+    var(--card-blue) 0 50%,
+    var(--card-yellow) 0 75%,
+    var(--card-green) 0 100%
+  );
+}
+
+/* ---- Estados (mano) ---- */
+button.solo-card {
+  cursor: pointer;
+}
+
+button.solo-card:disabled {
+  cursor: default;
+}
+
+.solo-card--playable {
+  box-shadow: 0 0 0 3px var(--color-accent), 0 12px 22px rgba(5, 7, 20, 0.45);
+}
+
+button.solo-card--playable:hover:not(:disabled),
+button.solo-card--playable:focus-visible {
+  transform: translateY(-12px);
+}
+
+button.solo-card:focus-visible {
+  outline: 3px solid var(--color-text);
+  outline-offset: 3px;
+}
+
+.solo-card--dimmed {
+  filter: saturate(0.55) brightness(0.7);
+}
+
+.solo-card--pending {
+  transform: translateY(-18px);
+  opacity: 0.7;
+}
+
+.solo-card__tag {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--color-accent);
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--color-text-dark);
+  transform: translateX(-50%);
+}

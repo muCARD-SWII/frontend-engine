@@ -51,11 +51,12 @@ src/
 ├── features/rooms/             # Crear sala y sala de espera (componentes, hooks, modos de juego)
 ├── features/game/              # Piezas comunes de las mesas: conexión WebSocket, avisos, turnos, rivales
 ├── features/stop99/            # Mesa de Stop99 (cartas, mesa central, mano y reglas de ayuda)
+├── features/solo/              # Mesa de Solo (cartas de colores, mazo y pila, mano, selector de color)
 └── pages/
     ├── LoginPage/              # pantalla de inicio de sesión
     ├── RegisterPage/           # pantalla de registro
     ├── HomePage/               # inicio: menú + panel (mesa, crear sala, sala de espera)
-    └── GamePage/               # partida en curso (por ahora solo Stop99)
+    └── GamePage/               # partida en curso (Stop99 y Solo)
 ```
 
 ## Login
@@ -92,5 +93,8 @@ Si el correo ya existe, el backend responde `409 EMAIL_ALREADY_IN_USE`.
   mano propia), `event` (avisos) y `error` (jugada rechazada).
 - **Stop99:** jugar una carta envía `{"type":"command","action":"PLAY_CARD","payload":{"cardId":...}}`.
   Las cartas Stop99 no se pueden jugar; las que te harían pasar de 99 se marcan con "Te pasas".
+- **Solo:** `PLAY_CARD` (`{ cardId }`, y `{ cardId, chosenColor }` en los comodines), `DRAW_CARD`, `PASS_TURN`
+  (tras robar) y `CALL_SOLO` (al quedar con una carta; si se termina sin cantar, el servidor hace robar 2).
+  Las cartas jugables se resaltan según la carta de la pila y el color actual.
 - **Abandonar:** envía `LEAVE_GAME`; el servidor cierra la conexión y se vuelve al inicio.
 - Si se corta la conexión se reintenta sola; si recargas la página vuelves a la mesa.

@@ -2,13 +2,14 @@ import { useEffect, useState } from 'react';
 import Button from '../../components/Button/Button.jsx';
 import GameTopBar from '../../features/game/components/GameTopBar.jsx';
 import Stop99Game from '../../features/stop99/components/Stop99Game.jsx';
+import SoloGame from '../../features/solo/components/SoloGame.jsx';
 import { getGameMode } from '../../features/rooms/utils/gameModes.js';
 import { getStoredUser } from '../../services/authStorage.js';
 import './GamePage.css';
 
 /**
  * Pantalla de la partida. game: { gameId, mode } (gameId = id de la sala del Lobby).
- * Por ahora solo Stop99 tiene mesa; Solo y SixSeven muestran un aviso.
+ * Stop99 y Solo tienen mesa; SixSeven todavía muestra un aviso.
  */
 export default function GamePage({ game, onExit }) {
   const [user] = useState(getStoredUser);
@@ -20,6 +21,9 @@ export default function GamePage({ game, onExit }) {
 
   if (game.mode === 'STOP99' && user) {
     return <Stop99Game gameId={game.gameId} user={user} onExit={onExit} />;
+  }
+  if (game.mode === 'SOLO' && user) {
+    return <SoloGame gameId={game.gameId} user={user} onExit={onExit} />;
   }
 
   return (

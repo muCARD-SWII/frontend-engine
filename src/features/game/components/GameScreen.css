@@ -1,18 +1,18 @@
-.s99-game {
+.game-screen {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
   background: var(--color-bg-hero);
 }
 
-.s99-game__body {
+.game-screen__body {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 300px;
   flex: 1;
 }
 
 /* ---------- Mesa ---------- */
-.s99-game__table {
+.game-screen__table {
   display: grid;
   grid-template-columns: 180px minmax(0, 1fr) 180px;
   grid-template-rows: auto auto 1fr auto;
@@ -25,27 +25,27 @@
   padding: 20px 28px 28px;
 }
 
-.s99-game__banner {
+.game-screen__banner {
   grid-area: banner;
   justify-self: center;
 }
 
-.s99-game__seat--top {
+.game-screen__seat--top {
   grid-area: top;
   justify-self: center;
 }
 
-.s99-game__seat--left {
+.game-screen__seat--left {
   grid-area: left;
   align-self: center;
 }
 
-.s99-game__seat--right {
+.game-screen__seat--right {
   grid-area: right;
   align-self: center;
 }
 
-.s99-game__board {
+.game-screen__board {
   grid-area: board;
   display: flex;
   align-items: center;
@@ -53,18 +53,18 @@
   min-height: 300px;
 }
 
-.s99-game__hand {
+.game-screen__hand {
   grid-area: hand;
 }
 
 /* ---------- Panel lateral ---------- */
-.s99-game__side {
+.game-screen__side {
   border-left: 1px solid var(--color-border-subtle);
   background: var(--color-bg-panel);
 }
 
 /* ---------- Conectando / error ---------- */
-.s99-game__message {
+.game-screen__message {
   display: flex;
   flex: 1;
   flex-direction: column;
@@ -75,40 +75,40 @@
   text-align: center;
 }
 
-.s99-game__message h1 {
+.game-screen__message h1 {
   margin: 0;
   font-size: 26px;
   color: var(--color-text);
 }
 
-.s99-game__message p {
+.game-screen__message p {
   margin: 0;
   color: var(--color-text-muted);
 }
 
-.s99-game__message .btn {
+.game-screen__message .btn {
   width: auto;
   min-width: 220px;
 }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1100px) {
-  .s99-game__body {
+  .game-screen__body {
     grid-template-columns: minmax(0, 1fr) 240px;
   }
 
-  .s99-game__table {
+  .game-screen__table {
     grid-template-columns: 140px minmax(0, 1fr) 140px;
     padding: 16px;
   }
 }
 
 @media (max-width: 860px) {
-  .s99-game__body {
+  .game-screen__body {
     grid-template-columns: 1fr;
   }
 
-  .s99-game__table {
+  .game-screen__table {
     grid-template-columns: 1fr 1fr;
     grid-template-areas:
       'banner banner'
@@ -118,15 +118,15 @@
       'hand hand';
   }
 
-  .s99-game__seat--top {
+  .game-screen__seat--top {
     justify-self: start;
   }
 
-  .s99-game__board {
+  .game-screen__board {
     min-height: 0;
   }
 
-  .s99-game__side {
+  .game-screen__side {
     border-top: 1px solid var(--color-border-subtle);
     border-left: 0;
   }

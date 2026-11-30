@@ -1,0 +1,108 @@
+.solo-hand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.solo-hand__cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  max-width: 760px;
+  padding-top: 16px;
+}
+
+.solo-hand__actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.solo-hand__actions .btn {
+  width: auto;
+  min-width: 200px;
+  height: 46px;
+}
+
+.solo-hand__actions--solo {
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Botón ¡SOLO!: grande y llamativo */
+.solo-hand__solo {
+  min-width: 220px;
+  height: 56px;
+  padding: 0 28px;
+  border: 3px solid #f4f5fb;
+  border-radius: 999px;
+  background: var(--card-red);
+  box-shadow: 0 0 0 0 rgba(230, 75, 79, 0.6);
+  font-family: var(--font-display);
+  font-size: 28px;
+  letter-spacing: 1px;
+  color: #ffffff;
+  cursor: pointer;
+  animation: solo-pulse 1.2s ease-out infinite;
+}
+
+.solo-hand__solo:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+.solo-hand__solo:disabled {
+  cursor: default;
+  opacity: 0.7;
+  animation: none;
+}
+
+@keyframes solo-pulse {
+  70% {
+    box-shadow: 0 0 0 16px rgba(230, 75, 79, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(230, 75, 79, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .solo-hand__solo {
+    animation: none;
+  }
+}
+
+.solo-hand__skip-solo {
+  padding: 4px 8px;
+  border: 0;
+  background: none;
+  font-size: 13px;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+.solo-hand__skip-solo:hover:not(:disabled) {
+  text-decoration: underline;
+}
+
+.solo-hand__name {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+@media (max-width: 480px) {
+  .solo-hand__cards {
+    gap: 8px;
+  }
+
+  .solo-hand .solo-card {
+    --card-w: 64px;
+    --card-h: 94px;
+  }
+}
