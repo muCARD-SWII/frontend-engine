@@ -9,16 +9,15 @@ const ITEMS = [
   { id: 'rules', title: '¿Cómo jugar?', description: 'Reglas de cada modo de juego', Icon: HelpCircleIcon },
 ];
 
-const DEFAULT_ACTIVE = 'create';
-
 /**
  * Menú principal. La opción resaltada en amarillo es la que está bajo el ratón
- * (o con el foco del teclado); si no hay ninguna, se resalta "Crear sala".
+ * (o con el foco del teclado); si no hay ninguna, se resalta `selected`
+ * (por defecto "Crear sala").
  * onSelect(id) se llama al pulsar una opción.
  */
-export default function MainMenu({ onSelect }) {
+export default function MainMenu({ selected = 'create', onSelect }) {
   const [hovered, setHovered] = useState(null);
-  const active = hovered ?? DEFAULT_ACTIVE;
+  const active = hovered ?? selected;
 
   return (
     <nav aria-label="Menú principal">

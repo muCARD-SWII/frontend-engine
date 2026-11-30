@@ -42,3 +42,8 @@ export function startGame(salaId, usuarioId) {
 export function leaveRoom(salaId, usuarioId) {
   return deleteRequest(`${BASE}/salirSala/${encodeURIComponent(salaId)}?${userParam(usuarioId)}`);
 }
+
+/** POST /salas/unirseSala — body { codigo, usuarioId } → 200 SalaRespuestaDTO (el jugador entra "No listo") */
+export function joinRoom({ codigo, usuarioId }) {
+  return postJson(`${BASE}/unirseSala`, { codigo, usuarioId });
+}

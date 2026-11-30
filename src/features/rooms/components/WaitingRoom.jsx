@@ -7,14 +7,11 @@ import { getGameMode } from '../utils/gameModes.js';
 import './RoomPanel.css';
 import './WaitingRoom.css';
 
-/** Explica qué falta para poder iniciar la partida. */
-function getStartStatus({ room, participants, isCreator, mode }) {
+/** Para el creador: explica qué falta para poder iniciar la partida. */
+function getStartStatus({ room, participants, mode }) {
   const allReady = participants.every((p) => p.listo);
   const missing = mode.minPlayers - participants.length;
 
-  if (!isCreator) {
-    return { canStart: false, hint: 'Solo el creador de la sala puede iniciar la partida.' };
-  }
   if (missing > 0) {
     return {
       canStart: false,
@@ -28,7 +25,9 @@ function getStartStatus({ room, participants, isCreator, mode }) {
 }
 
 /**
- * Sala de espera: código, jugadores y acciones (listo, iniciar, salir).
+ * Sala de espera: código, jugadores y acciones.
+ * - Creador (anfitrión): "Iniciar partida" cuando hay mínimo de jugadores y todos están listos.
+ * - Visitante: "Marcar como listo" y luego espera a que el anfitrión inicie.
  * onLeft: el usuario salió de la sala (o volvió al inicio con la partida en curso).
  * onRoomClosed: la sala ya no existe en el Lobby.
  */
@@ -57,7 +56,6 @@ export default function WaitingRoom({ roomId, userId, userName, onLeft, onRoomCl
   const isCreator = room.creadorId === userId;
   const me = participants.find((p) => p.usuarioId === userId);
   const inProgress = room.estado !== 'ESPERANDO';
-  const { canStart, hint } = getStartStatus({ room, participants, isCreator, mode });
   const busy = pendingAction !== null;
 
   const handleLeave = async () => {
@@ -67,7 +65,7 @@ export default function WaitingRoom({ roomId, userId, userName, onLeft, onRoomCl
   return (
     <div className="room-panel waiting-room">
       <p className="room-panel__eyebrow">
-        {isCreator ? 'Sala creada' : 'Sala'} · {mode?.label ?? room.modoJuego}
+        {isCreator ? 'Sala creada' : 'Te uniste'} · {mode?.label ?? room.modoJuego}
       </p>
       <h1 className="room-panel__title">Sala de espera</h1>
 
@@ -101,32 +99,58 @@ export default function WaitingRoom({ roomId, userId, userName, onLeft, onRoomCl
           </>
         ) : (
           <>
-            {!isCreator && me && !me.listo ? (
-              <>
-                <Button variant="primary" onClick={ready} loading={pendingAction === 'ready'} disabled={busy}>
-                  Estoy listo
-                </Button>
-                <p className="room-panel__hint">Marca que estás listo para que el creador pueda iniciar.</p>
-              </>
+            {isCreator ? (
+              <HostActions room={room} participants={participants} mode={mode} onStart={start} pendingAction={pendingAction} />
             ) : (
-              <>
-                <Button
-                  variant="primary"
-                  onClick={start}
-                  loading={pendingAction === 'start'}
-                  disabled={!canStart || busy}
-                >
-                  Iniciar partida
-                </Button>
-                <p className="room-panel__hint">{hint}</p>
-              </>
+              <GuestActions isReady={Boolean(me?.listo)} onReady={ready} pendingAction={pendingAction} />
             )}
             <button type="button" className="room-panel__text-button" onClick={handleLeave} disabled={busy}>
-              {pendingAction === 'leave' ? 'Saliendo…' : 'Salir de la sala'}
+              {pendingAction === 'leave' ? 'Saliendo…' : isCreator ? 'Salir de la sala' : 'Abandonar sala'}
             </button>
           </>
         )}
       </div>
     </div>
+  );
+}
+
+/** Acciones del creador de la sala (anfitrión). */
+function HostActions({ room, participants, mode, onStart, pendingAction }) {
+  const { canStart, hint } = getStartStatus({ room, participants, mode });
+  return (
+    <>
+      <Button
+        variant="primary"
+        onClick={onStart}
+        loading={pendingAction === 'start'}
+        disabled={!canStart || pendingAction !== null}
+      >
+        Iniciar partida
+      </Button>
+      <p className="room-panel__hint">{hint}</p>
+    </>
+  );
+}
+
+/** Acciones de un jugador que se unió (no puede iniciar la partida). */
+function GuestActions({ isReady, onReady, pendingAction }) {
+  if (!isReady) {
+    return (
+      <>
+        <Button variant="primary" onClick={onReady} loading={pendingAction === 'ready'} disabled={pendingAction !== null}>
+          Marcar como listo
+        </Button>
+        <p className="room-panel__hint">El anfitrión podrá iniciar la partida cuando todos estén listos.</p>
+      </>
+    );
+  }
+  return (
+    <>
+      <div className="waiting-room__status" role="status">
+        <span className="waiting-room__pulse" aria-hidden="true" />
+        Esperando a que el anfitrión inicie la partida…
+      </div>
+      <p className="room-panel__hint">Ya estás listo. La partida empezará cuando el anfitrión la inicie.</p>
+    </>
   );
 }

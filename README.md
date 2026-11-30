@@ -72,6 +72,8 @@ Si el correo ya existe, el backend responde `409 EMAIL_ALREADY_IN_USE`.
   jugadores son los de `SalaService`: Solo 3, SixSeven y Stop99 de 2 a 6.
 - **Sala de espera:** consulta `GET /salas/salaById/{id}` y `GET /salas/participantes/{id}` cada 3 segundos
   (el Lobby no tiene WebSocket).
+  - **Unirse a sala:** `POST /salas/unirseSala` con `{ codigo, usuarioId }`. El código (6 caracteres, sin O, 0,
+    I ni 1) se normaliza a mayúsculas antes de enviarlo.
+- **Marcar como listo** (jugadores que se unieron): `PUT /salas/marcarListo/{id}?usuarioId=`.
 - **Iniciar partida:** `POST /salas/iniciarPartida/{id}?usuarioId=` (solo el creador, con todos listos).
-- **Salir:** `DELETE /salas/salirSala/{id}?usuarioId=`.
-- El Lobby no devuelve el nombre de los participantes: los demás jugadores se muestran como "Jugador N".
+- **Salir / abandonar:** `DELETE /salas/salirSala/{id}?usuarioId=`.

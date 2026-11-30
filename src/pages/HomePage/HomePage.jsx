@@ -4,6 +4,7 @@ import MainMenu from '../../features/home/components/MainMenu.jsx';
 import TableIllustration from '../../features/home/components/TableIllustration.jsx';
 import ProfileChip from '../../features/home/components/ProfileChip.jsx';
 import CreateRoomForm from '../../features/rooms/components/CreateRoomForm.jsx';
+import JoinRoomForm from '../../features/rooms/components/JoinRoomForm.jsx';
 import WaitingRoom from '../../features/rooms/components/WaitingRoom.jsx';
 import ConfirmDialog from '../../components/ConfirmDialog/ConfirmDialog.jsx';
 import { LogOutIcon } from '../../components/Icons/Icons.jsx';
@@ -13,17 +14,18 @@ import { clearCurrentRoomId, getCurrentRoomId, saveCurrentRoomId } from '../../s
 import './HomePage.css';
 
 // Contenido del panel derecho
-const PANELS = { TABLE: 'table', CREATE_ROOM: 'create-room', WAITING_ROOM: 'waiting-room' };
+const PANELS = { TABLE: 'table', CREATE_ROOM: 'create-room', JOIN_ROOM: 'join-room', WAITING_ROOM: 'waiting-room' };
 
 /**
  * Pantalla de inicio (después de iniciar sesión).
- * El panel derecho muestra la mesa decorativa, el formulario "Crear sala" o la sala de espera.
+ * El panel derecho muestra la mesa decorativa, "Crear sala", "Unirse a sala" o la sala de espera.
  * onLoggedOut: se llama cuando el usuario confirma el cierre de sesión.
  */
 export default function HomePage({ onLoggedOut }) {
   const [user] = useState(getStoredUser);
   const [roomId, setRoomId] = useState(getCurrentRoomId);
   const [panel, setPanel] = useState(() => (getCurrentRoomId() ? PANELS.WAITING_ROOM : PANELS.TABLE));
+  const [menuSelection, setMenuSelection] = useState('create');
   const [confirmOpen, setConfirmOpen] = useState(false);
   const { submit: logout, loading: loggingOut } = useLogout();
 
@@ -48,14 +50,15 @@ export default function HomePage({ onLoggedOut }) {
   }, [panel]);
 
   const handleMenuSelect = (option) => {
-    if (option === 'create') {
-      // Si ya está en una sala, se queda en la sala de espera (el Lobby no permite dos salas activas).
-      setPanel(roomId ? PANELS.WAITING_ROOM : PANELS.CREATE_ROOM);
-    }
-    // 'join', 'stats' y 'rules' se conectarán cuando existan sus pantallas.
+    const target = { create: PANELS.CREATE_ROOM, join: PANELS.JOIN_ROOM }[option];
+    if (!target) return; // 'stats' y 'rules' se conectarán cuando existan sus pantallas.
+    setMenuSelection(option);
+    // Si ya está en una sala, se queda en la sala de espera (el Lobby no permite dos salas activas).
+    setPanel(roomId ? PANELS.WAITING_ROOM : target);
   };
 
-  const handleRoomCreated = (room) => {
+  // Al crear una sala o unirse a una, se pasa a la sala de espera.
+  const enterRoom = (room) => {
     saveCurrentRoomId(room.id);
     setRoomId(room.id);
     setPanel(PANELS.WAITING_ROOM);
@@ -81,7 +84,7 @@ export default function HomePage({ onLoggedOut }) {
         <BrandHeader />
 
         <div className="home-page__options">
-          <MainMenu onSelect={handleMenuSelect} />
+          <MainMenu selected={menuSelection} onSelect={handleMenuSelect} />
         </div>
 
         <button type="button" className="home-page__logout" onClick={() => setConfirmOpen(true)}>
@@ -105,9 +108,13 @@ export default function HomePage({ onLoggedOut }) {
         {panel === PANELS.CREATE_ROOM && (
           <CreateRoomForm
             userId={user?.userId}
-            onCreated={handleRoomCreated}
+            onCreated={enterRoom}
             onClose={() => setPanel(PANELS.TABLE)}
           />
+        )}
+
+        {panel === PANELS.JOIN_ROOM && (
+          <JoinRoomForm userId={user?.userId} onJoined={enterRoom} onClose={() => setPanel(PANELS.TABLE)} />
         )}
 
         {panel === PANELS.WAITING_ROOM && roomId && (
