@@ -48,6 +48,25 @@
   background: #f1f2f8;
 }
 
+.btn--secondary {
+  background: transparent;
+  color: var(--color-text);
+  border: 1px solid var(--color-surface-border);
+}
+
+.btn--secondary:hover:not(:disabled) {
+  background: var(--color-surface);
+}
+
+.btn--danger {
+  background: var(--color-danger);
+  color: var(--color-text-dark);
+}
+
+.btn--danger:hover:not(:disabled) {
+  background: var(--color-danger-hover);
+}
+
 .btn__spinner {
   width: 18px;
   height: 18px;

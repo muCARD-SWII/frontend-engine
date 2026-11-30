@@ -39,3 +39,22 @@ export function clearSession() {
     // nada que limpiar
   }
 }
+
+/** Lee el claim `exp` (segundos) del JWT sin verificar la firma; null si no se puede leer. */
+function readTokenExpiration(token) {
+  try {
+    const payload = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+    const { exp } = JSON.parse(atob(payload));
+    return typeof exp === 'number' ? exp : null;
+  } catch {
+    return null;
+  }
+}
+
+/** true si hay un token guardado que todavía no ha expirado (el JWT dura 1 hora). */
+export function hasValidSession() {
+  const token = getToken();
+  if (!token) return false;
+  const exp = readTokenExpiration(token);
+  return exp !== null && exp * 1000 > Date.now();
+}

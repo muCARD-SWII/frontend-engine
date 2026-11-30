@@ -22,3 +22,14 @@ export function login({ email, password }) {
 export function register({ email, password, nickname }) {
   return postJson(`${IDENTITY_API_URL}/auth/register`, { email, password, nickname });
 }
+
+/**
+ * Logout contra identity-auth-service (stateless: el servidor no guarda sesiones).
+ * Endpoint: POST /auth/logout
+ * Header:   Authorization: Bearer <token>
+ * 200:      { ok: true }
+ * 401:      { error: "Missing bearer token" } | { error: "Invalid or expired token" }
+ */
+export function logout(token) {
+  return postJson(`${IDENTITY_API_URL}/auth/logout`, undefined, { token });
+}

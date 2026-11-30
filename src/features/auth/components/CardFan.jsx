@@ -1,4 +1,4 @@
-import PlayingCard from './PlayingCard.jsx';
+import PlayingCard from '../../../components/PlayingCard/PlayingCard.jsx';
 import './CardFan.css';
 
 /** Abanico de tres cartas de la ilustración del login. */

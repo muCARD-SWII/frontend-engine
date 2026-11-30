@@ -32,3 +32,60 @@ export function GoogleIcon() {
     </svg>
   );
 }
+
+function StrokeIcon({ children, size = 22 }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {children}
+    </svg>
+  );
+}
+
+export function PlusSquareIcon() {
+  return (
+    <StrokeIcon>
+      <rect x="3.5" y="3.5" width="17" height="17" rx="3" />
+      <path d="M12 8v8M8 12h8" />
+    </StrokeIcon>
+  );
+}
+
+export function LogInIcon() {
+  return (
+    <StrokeIcon>
+      <path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4" />
+      <path d="M10 17l5-5-5-5" />
+      <path d="M15 12H3" />
+    </StrokeIcon>
+  );
+}
+
+export function BarChartIcon() {
+  return (
+    <StrokeIcon>
+      <path d="M3 20h18" />
+      <path d="M7 16v-5M12 16V8M17 16v-3" />
+    </StrokeIcon>
+  );
+}
+
+export function HelpCircleIcon() {
+  return (
+    <StrokeIcon>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M9.5 9.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.8-.9 1.4v.3" />
+      <path d="M12 17h.01" />
+    </StrokeIcon>
+  );
+}
+
+export function LogOutIcon() {
+  return (
+    <StrokeIcon size={20}>
+      <path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4" />
+      <path d="M15 17l5-5-5-5" />
+      <path d="M20 12H9" />
+    </StrokeIcon>
+  );
+}

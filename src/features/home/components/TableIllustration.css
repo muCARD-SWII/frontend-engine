@@ -1,0 +1,49 @@
+/* Escenario de 600 x 640 px (medidas del diseño de 1280 x 800) */
+.table-illustration {
+  position: relative;
+  width: 600px;
+  height: 640px;
+}
+
+.table-illustration__table {
+  position: absolute;
+  left: 89px;
+  top: 108px;
+  width: 424px;
+  height: 424px;
+  border: 1px solid var(--color-surface-border);
+  border-radius: 50%;
+  background: var(--color-surface);
+}
+
+.table-illustration__card--zero {
+  --card-w: 124px;
+  --card-h: 174px;
+  left: 37px;
+  top: 38px;
+  transform: rotate(-21deg);
+}
+
+.table-illustration__card--wild {
+  --card-w: 118px;
+  --card-h: 166px;
+  left: 438px;
+  top: 10px;
+  transform: rotate(18deg);
+}
+
+.table-illustration__card--plus4 {
+  --card-w: 128px;
+  --card-h: 188px;
+  left: 247px;
+  top: 222px;
+  transform: rotate(4deg);
+}
+
+.table-illustration__card--twelve {
+  --card-w: 116px;
+  --card-h: 160px;
+  left: 69px;
+  top: 445px;
+  transform: rotate(8deg);
+}

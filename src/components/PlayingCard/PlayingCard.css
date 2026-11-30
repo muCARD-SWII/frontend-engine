@@ -1,0 +1,93 @@
+.playing-card {
+  --card-w: 146px;
+  --card-h: 206px;
+  position: absolute;
+  width: var(--card-w);
+  height: var(--card-h);
+  border: calc(var(--card-w) * 0.041) solid #f4f5fb;
+  border-radius: calc(var(--card-w) * 0.096);
+  box-shadow: 0 18px 30px rgba(5, 7, 20, 0.45);
+}
+
+.playing-card--blue {
+  background: var(--card-blue);
+  color: var(--card-blue);
+}
+
+.playing-card--red {
+  background: var(--card-red);
+  color: var(--card-red);
+}
+
+.playing-card--green {
+  background: var(--card-green);
+  color: var(--card-green);
+}
+
+.playing-card--yellow {
+  background: var(--card-yellow);
+  color: var(--card-yellow-ink);
+}
+
+.playing-card--black {
+  background: var(--card-black);
+}
+
+.playing-card__corner {
+  position: absolute;
+  top: calc(var(--card-w) * 0.055);
+  left: calc(var(--card-w) * 0.075);
+  font-family: var(--font-display);
+  font-size: calc(var(--card-w) * 0.137);
+  line-height: 1;
+  color: #ffffff;
+}
+
+.playing-card__oval {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: calc(var(--card-w) * 0.67);
+  height: calc(var(--card-h) * 0.718);
+  border-radius: 50%;
+  background: var(--card-face);
+  transform: translate(-50%, -50%) rotate(14deg);
+}
+
+.playing-card__value {
+  font-family: var(--font-display);
+  font-size: calc(var(--card-w) * 0.342);
+  line-height: 1;
+  transform: rotate(-14deg);
+}
+
+/* Comodín: cuadrícula de 2 x 2 bloques de color */
+.playing-card__tiles {
+  position: absolute;
+  inset: 12%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8%;
+}
+
+.playing-card__tile {
+  border-radius: calc(var(--card-w) * 0.05);
+}
+
+.playing-card__tile--red {
+  background: var(--card-red);
+}
+
+.playing-card__tile--blue {
+  background: var(--card-blue);
+}
+
+.playing-card__tile--yellow {
+  background: var(--card-yellow);
+}
+
+.playing-card__tile--green {
+  background: var(--card-green);
+}

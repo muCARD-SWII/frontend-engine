@@ -2,7 +2,7 @@ import './Button.css';
 
 /**
  * Botón reutilizable.
- * variant: "primary" (amarillo) | "light" (blanco, p. ej. Google)
+ * variant: "primary" (amarillo) | "light" (blanco, p. ej. Google) | "secondary" (borde) | "danger" (rojo)
  */
 export default function Button({
   children,

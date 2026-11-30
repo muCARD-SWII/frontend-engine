@@ -1,0 +1,108 @@
+.home-page {
+  display: grid;
+  grid-template-columns: 610fr 670fr; /* medidas del diseño de 1280 px */
+  min-height: 100vh;
+}
+
+/* ---------- Columna izquierda ---------- */
+.home-page__menu {
+  display: flex;
+  flex-direction: column;
+  padding: 56px 64px 48px 56px;
+  background: var(--color-bg-panel);
+  border-right: 1px solid var(--color-border-subtle);
+}
+
+.home-page__options {
+  width: 100%;
+  max-width: 420px;
+  margin: 51px 0 0 8px;
+}
+
+.home-page__logout {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  align-self: flex-start;
+  margin: 26px 0 0 28px;
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  color: var(--color-danger);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.home-page__logout:hover span {
+  text-decoration: underline;
+}
+
+.home-page__logout:focus-visible {
+  outline: 2px solid var(--color-danger);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+/* ---------- Columna derecha ---------- */
+.home-page__stage {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  overflow: hidden;
+  padding-top: 50px;
+  background: var(--color-bg-hero);
+}
+
+.home-page__profile {
+  position: absolute;
+  right: 32px;
+  bottom: 32px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1180px) {
+  .home-page__illustration {
+    transform: scale(0.85);
+    transform-origin: top center;
+  }
+}
+
+@media (max-width: 960px) {
+  .home-page {
+    grid-template-columns: 1fr;
+  }
+
+  .home-page__menu {
+    padding: 32px 20px 28px;
+    border-right: 0;
+    border-bottom: 1px solid var(--color-border-subtle);
+  }
+
+  .home-page__options {
+    max-width: none;
+    margin: 28px 0 0;
+  }
+
+  .home-page__logout {
+    margin: 20px 0 0 16px;
+  }
+
+  .home-page__stage {
+    flex-direction: column;
+    align-items: center;
+    padding: 24px 20px 28px;
+  }
+
+  .home-page__illustration {
+    height: 352px; /* 640 x 0.55 */
+    transform: scale(0.55);
+    transform-origin: top center;
+  }
+
+  .home-page__profile {
+    position: static;
+    margin-top: 8px;
+  }
+}

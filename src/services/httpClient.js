@@ -11,13 +11,21 @@ export class ApiError extends Error {
   }
 }
 
-export async function postJson(url, data) {
+/**
+ * POST con cuerpo JSON opcional.
+ * options.token: si se indica, se envía como "Authorization: Bearer <token>".
+ */
+export async function postJson(url, data, { token } = {}) {
+  const headers = {};
+  if (data !== undefined) headers['Content-Type'] = 'application/json';
+  if (token) headers.Authorization = `Bearer ${token}`;
+
   let response;
   try {
     response = await fetch(url, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(data),
+      headers,
+      body: data !== undefined ? JSON.stringify(data) : undefined,
     });
   } catch (networkError) {
     throw new ApiError('No se pudo conectar con el servidor', { status: 0 });

@@ -23,11 +23,21 @@
   --color-error-bg: rgba(255, 107, 107, 0.1);
   --color-success: #5fd39a;
   --color-success-bg: rgba(95, 211, 154, 0.1);
+  --color-danger: #ff7a7a;
+  --color-danger-hover: #ff9090;
+
+  /* Menú / tarjetas del inicio */
+  --color-surface: #1b1f45;
+  --color-surface-border: #2a2f5a;
+  --color-surface-deep: #0f1229;
 
   /* Cartas */
   --card-blue: #3f63de;
   --card-red: #e64b4f;
   --card-green: #2fa66c;
+  --card-yellow: #f6c41b;
+  --card-yellow-ink: #c08a12;
+  --card-black: #20212c;
   --card-face: #eef0fa;
 
   /* Tipografía */
