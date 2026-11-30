@@ -1,0 +1,23 @@
+.login-page {
+  display: grid;
+  grid-template-columns: 53fr 47fr; /* 680 / 600 px en el diseño de 1280 px */
+  min-height: 100vh;
+}
+
+.login-page__panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 32px;
+  background: var(--color-bg-panel);
+}
+
+@media (max-width: 960px) {
+  .login-page {
+    grid-template-columns: 1fr;
+  }
+
+  .login-page__panel {
+    padding: 36px 20px 48px;
+  }
+}

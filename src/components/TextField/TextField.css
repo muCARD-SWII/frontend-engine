@@ -1,0 +1,68 @@
+.field {
+  display: flex;
+  flex-direction: column;
+}
+
+.field__label-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.field__label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.field__control {
+  display: flex;
+  align-items: center;
+  height: 48px;
+  border: 1px solid var(--color-input-border);
+  border-radius: var(--radius-md);
+  background: var(--color-input-bg);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.field__control:focus-within {
+  border-color: var(--color-input-border-focus);
+  box-shadow: 0 0 0 3px rgba(255, 197, 61, 0.15);
+}
+
+.field__control--error,
+.field__control--error:focus-within {
+  border-color: var(--color-error);
+  box-shadow: none;
+}
+
+.field__input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0 16px;
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+  font-size: 15px;
+  outline: none;
+}
+
+.field__input::placeholder {
+  color: var(--color-text-placeholder);
+}
+
+/* Evita el fondo amarillo/blanco del autocompletado del navegador */
+.field__input:-webkit-autofill {
+  -webkit-text-fill-color: var(--color-text);
+  -webkit-box-shadow: 0 0 0 1000px var(--color-input-bg) inset;
+  caret-color: var(--color-text);
+}
+
+.field__error {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: var(--color-error);
+}

@@ -1,0 +1,63 @@
+:root {
+  /* Fondos */
+  --color-bg-hero: #161a3c;
+  --color-bg-panel: #0f1229;
+  --color-border-subtle: #22264a;
+
+  /* Campos */
+  --color-input-bg: #171a3d;
+  --color-input-border: #2c3160;
+  --color-input-border-focus: #ffc53d;
+
+  /* Texto */
+  --color-text: #f2f3fb;
+  --color-text-muted: #a9add3;
+  --color-text-placeholder: #6d7299;
+  --color-text-dark: #14172e;
+
+  /* Acentos */
+  --color-accent: #ffc53d;
+  --color-accent-hover: #ffd166;
+  --color-chip-bg: #262b55;
+  --color-error: #ff7a7a;
+  --color-error-bg: rgba(255, 107, 107, 0.1);
+  --color-success: #5fd39a;
+  --color-success-bg: rgba(95, 211, 154, 0.1);
+
+  /* Cartas */
+  --card-blue: #3f63de;
+  --card-red: #e64b4f;
+  --card-green: #2fa66c;
+  --card-face: #eef0fa;
+
+  /* Tipografía */
+  --font-display: 'Lilita One', 'Outfit', system-ui, sans-serif;
+  --font-body: 'Outfit', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --radius-md: 10px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg-panel);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input {
+  font: inherit;
+}

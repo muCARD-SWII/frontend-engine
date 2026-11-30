@@ -1,0 +1,26 @@
+.card-fan {
+  position: relative;
+  width: 420px;
+  height: 280px;
+}
+
+.card-fan__card--left {
+  left: 20px;
+  top: 34px;
+  transform: rotate(-14deg);
+  z-index: 1;
+}
+
+.card-fan__card--middle {
+  left: 132px;
+  top: 4px;
+  transform: rotate(-3deg);
+  z-index: 2;
+}
+
+.card-fan__card--right {
+  left: 248px;
+  top: 30px;
+  transform: rotate(10deg);
+  z-index: 3;
+}

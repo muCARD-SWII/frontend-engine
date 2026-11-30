@@ -1,0 +1,53 @@
+.playing-card {
+  position: absolute;
+  width: 146px;
+  height: 206px;
+  border: 6px solid #f4f5fb;
+  border-radius: 14px;
+  box-shadow: 0 18px 30px rgba(5, 7, 20, 0.45);
+}
+
+.playing-card--blue {
+  background: var(--card-blue);
+  color: var(--card-blue);
+}
+
+.playing-card--red {
+  background: var(--card-red);
+  color: var(--card-red);
+}
+
+.playing-card--green {
+  background: var(--card-green);
+  color: var(--card-green);
+}
+
+.playing-card__corner {
+  position: absolute;
+  top: 8px;
+  left: 11px;
+  font-family: var(--font-display);
+  font-size: 20px;
+  line-height: 1;
+  color: #ffffff;
+}
+
+.playing-card__oval {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 98px;
+  height: 148px;
+  border-radius: 50%;
+  background: var(--card-face);
+  transform: translate(-50%, -50%) rotate(14deg);
+}
+
+.playing-card__value {
+  font-family: var(--font-display);
+  font-size: 50px;
+  line-height: 1;
+  transform: rotate(-14deg);
+}
