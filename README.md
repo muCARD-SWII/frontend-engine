@@ -19,8 +19,8 @@ Otros comandos: `npm run build` (compila a `dist/`) y `npm run preview` (sirve l
 
 ## Variables de entorno
 
-| Variable | Por defecto | Descripción |
-|---|---|---|
+| Variable                | Por defecto             | Descripción                       |
+| ----------------------- | ----------------------- | --------------------------------- |
 | `VITE_IDENTITY_API_URL` | `http://localhost:3001` | URL base de identity-auth-service |
 
 ## Estructura
@@ -32,14 +32,16 @@ src/
 ├── config/env.js               # lectura de variables de entorno
 ├── services/
 │   ├── httpClient.js           # fetch + ApiError
-│   ├── authService.js          # POST /auth/login
+│   ├── authService.js          # POST /auth/login y POST /auth/register
 │   └── authStorage.js          # guarda token y usuario en localStorage
 ├── components/                 # UI reutilizable: Logo, Button, TextField, PasswordField, Divider, Icons
 ├── features/auth/
-│   ├── components/             # AuthHero, CardFan, PlayingCard, LoginForm
-│   ├── hooks/useLogin.js       # estado de carga / error / sesión
-│   └── utils/                  # validación y mensajes de error
-└── pages/LoginPage/            # pantalla de inicio de sesión
+│   ├── components/             # AuthLayout, AuthHero, CardFan, PlayingCard, LoginForm, RegisterForm, GoogleButton
+│   ├── hooks/                  # useLogin, useRegister (carga / error / resultado)
+│   └── utils/                  # validaciones y mensajes de error
+└── pages/
+    ├── LoginPage/              # pantalla de inicio de sesión
+    └── RegisterPage/           # pantalla de registro
 ```
 
 ## Login
@@ -48,3 +50,10 @@ Usa `POST {VITE_IDENTITY_API_URL}/auth/login` con `{ email, password }`.
 La respuesta `{ token, user }` se guarda en `localStorage` (`mucard.token`, `mucard.user`).
 El token es un JWT RS256 que expira en 1 hora; para rutas protegidas se envía como
 `Authorization: Bearer <token>`.
+
+## Registro
+
+Usa `POST {VITE_IDENTITY_API_URL}/auth/register` con `{ email, password, nickname }`.
+La respuesta `201` trae `{ token, user, recoveryCode }`: la sesión se guarda igual que en el login y el
+`recoveryCode` (6 dígitos) se muestra una sola vez para que el usuario lo guarde.
+Si el correo ya existe, el backend responde `409 EMAIL_ALREADY_IN_USE`.
