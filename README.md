@@ -144,3 +144,24 @@ servir y se muestra el nuevo (`newRecoveryCode`) para que el usuario lo guarde.
   **SixSeven** y **Stop99**: al cambiar de pestaña cambian el objetivo, los datos clave, la baraja, la
   preparación, el turno, las cartas especiales y cómo se gana.
 - Es contenido fijo del frontend (`src/features/rules/rulesContent.jsx`); no llama a ningún backend.
+
+## Acceso remoto con Tailscale
+
+Solo el frontend se publica. Los microservicios escuchan en `127.0.0.1` y el navegador
+los alcanza a través de las rutas `/identity`, `/lobby` y `/game` que reenvía Vite.
+
+1. Levantar los servicios de backend en la misma máquina (Docker, ver sus README).
+2. Arrancar el frontend en modo servicio, en `127.0.0.1:5173`:
+   ```
+   npm install
+   npm run build
+   npm run preview
+   ```
+3. Publicarlo en la tailnet con HTTPS (requiere MagicDNS y HTTPS Certificates activados
+   en la consola de Tailscale). Verifica la sintaxis con `tailscale serve --help`:
+   ```
+   tailscale serve --bg http://127.0.0.1:5173
+   ```
+4. Compartir la URL `https://<pc>.<tailnet>.ts.net` con los compañeros conectados a la tailnet.
+
+Revisa el estado con `tailscale serve status`.
