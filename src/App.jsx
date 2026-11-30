@@ -4,12 +4,13 @@ import RegisterPage from './pages/RegisterPage/RegisterPage.jsx';
 import HomePage from './pages/HomePage/HomePage.jsx';
 import GamePage from './pages/GamePage/GamePage.jsx';
 import StatsPage from './pages/StatsPage/StatsPage.jsx';
+import RulesPage from './pages/RulesPage/RulesPage.jsx';
 import { hasValidSession } from './services/authStorage.js';
 import { clearCurrentGame, getCurrentGame, saveCurrentGame } from './services/gameStorage.js';
 import { clearCurrentRoomId } from './services/roomStorage.js';
 
 // Navegación simple entre pantallas (sin librería de rutas por ahora).
-const SCREENS = { LOGIN: 'login', REGISTER: 'register', HOME: 'home', GAME: 'game', STATS: 'stats' };
+const SCREENS = { LOGIN: 'login', REGISTER: 'register', HOME: 'home', GAME: 'game', STATS: 'stats', RULES: 'rules' };
 
 function initialScreen() {
   if (!hasValidSession()) return SCREENS.LOGIN;
@@ -40,12 +41,16 @@ export default function App() {
   if (screen === SCREENS.STATS) {
     return <StatsPage onBack={() => setScreen(SCREENS.HOME)} />;
   }
+  if (screen === SCREENS.RULES) {
+    return <RulesPage onBack={() => setScreen(SCREENS.HOME)} />;
+  }
   if (screen === SCREENS.HOME || screen === SCREENS.GAME) {
     return (
       <HomePage
         onLoggedOut={() => setScreen(SCREENS.LOGIN)}
         onGameStarted={openGame}
         onOpenStats={() => setScreen(SCREENS.STATS)}
+        onOpenRules={() => setScreen(SCREENS.RULES)}
       />
     );
   }

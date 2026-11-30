@@ -43,7 +43,7 @@ src/
 │   ├── statsService.js         # endpoints /estadisticas del Lobby
 │   └── roomStorage.js          # recuerda la sala actual
 ├── components/                 # UI reutilizable: Logo, Button, TextField, PasswordField, Divider, Icons,
-│                               #   PlayingCard, WildCard, ConfirmDialog
+│                               #   PlayingCard, WildCard, ConfirmDialog, PageTopBar
 ├── features/auth/
 │   ├── components/             # AuthLayout, AuthHero, CardFan, LoginForm, RegisterForm, GoogleButton
 │   ├── hooks/                  # useLogin, useRegister, useLogout
@@ -54,12 +54,14 @@ src/
 ├── features/stop99/            # Mesa de Stop99 (cartas, mesa central, mano y reglas de ayuda)
 ├── features/solo/              # Mesa de Solo (cartas de colores, mazo y pila, mano, selector de color)
 ├── features/stats/             # Estadísticas: tarjetas, por modo, últimas partidas y pestañas
+├── features/rules/             # ¿Cómo jugar?: textos de las reglas, pestañas, tarjeta principal y secciones
 ├── features/sixseven/          # Mesa de SixSeven (cartas, asientos con cartas visibles, marcador, Freeze/Resta)
 └── pages/
     ├── LoginPage/              # pantalla de inicio de sesión
     ├── RegisterPage/           # pantalla de registro
     ├── HomePage/               # inicio: menú + panel (mesa, crear sala, sala de espera)
     ├── StatsPage/              # página de estadísticas del jugador
+    ├── RulesPage/              # página ¿Cómo jugar? (reglas de cada juego)
     └── GamePage/               # partida en curso (Stop99, Solo y SixSeven)
 ```
 
@@ -117,3 +119,10 @@ Si el correo ya existe, el backend responde `409 EMAIL_ALREADY_IN_USE`.
 - El Lobby las calcula con las partidas terminadas que el Game Engine publica en Kafka (`GameFinished`):
   victoria = quedar en la posición 1; abandonar o ser eliminado cuenta como derrota; la racha cuenta
   victorias seguidas. Solo cuentan las partidas jugadas con el Game Engine en `MESSAGING=kafka`.
+
+## ¿Cómo jugar?
+
+- **Página "¿Cómo jugar?"** (opción del menú; "Volver al inicio" regresa al menú). Pestañas **Solo**,
+  **SixSeven** y **Stop99**: al cambiar de pestaña cambian el objetivo, los datos clave, la baraja, la
+  preparación, el turno, las cartas especiales y cómo se gana.
+- Es contenido fijo del frontend (`src/features/rules/rulesContent.jsx`); no llama a ningún backend.

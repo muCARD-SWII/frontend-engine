@@ -27,8 +27,9 @@ const PANELS = {
  * onLoggedOut: se llama cuando el usuario confirma el cierre de sesión.
  * onGameStarted({ gameId, mode }): la sala pasó a EN_CURSO y hay que abrir la mesa.
  * onOpenStats: abre la página de Estadísticas.
+ * onOpenRules: abre la página ¿Cómo jugar?
  */
-export default function HomePage({ onLoggedOut, onGameStarted, onOpenStats }) {
+export default function HomePage({ onLoggedOut, onGameStarted, onOpenStats, onOpenRules }) {
   const [user] = useState(getStoredUser);
   const [roomId, setRoomId] = useState(getCurrentRoomId);
   const [panel, setPanel] = useState(() => (getCurrentRoomId() ? PANELS.WAITING_ROOM : PANELS.TABLE));
@@ -61,8 +62,12 @@ export default function HomePage({ onLoggedOut, onGameStarted, onOpenStats }) {
       onOpenStats?.();
       return;
     }
+    if (option === 'rules') {
+      onOpenRules?.();
+      return;
+    }
     const target = { create: PANELS.CREATE_ROOM, join: PANELS.JOIN_ROOM }[option];
-    if (!target) return; // 'rules' se conectará cuando exista su pantalla.
+    if (!target) return;
     setMenuSelection(option);
     // Si ya está en una sala, se queda en la sala de espera (el Lobby no permite dos salas activas).
     setPanel(roomId ? PANELS.WAITING_ROOM : target);
