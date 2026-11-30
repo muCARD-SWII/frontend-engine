@@ -6,6 +6,7 @@ import ProfileChip from '../../features/home/components/ProfileChip.jsx';
 import CreateRoomForm from '../../features/rooms/components/CreateRoomForm.jsx';
 import JoinRoomForm from '../../features/rooms/components/JoinRoomForm.jsx';
 import WaitingRoom from '../../features/rooms/components/WaitingRoom.jsx';
+import StatsPanel from '../../features/stats/components/StatsPanel.jsx';
 import ConfirmDialog from '../../components/ConfirmDialog/ConfirmDialog.jsx';
 import { LogOutIcon } from '../../components/Icons/Icons.jsx';
 import { useLogout } from '../../features/auth/hooks/useLogout.js';
@@ -14,7 +15,13 @@ import { clearCurrentRoomId, getCurrentRoomId, saveCurrentRoomId } from '../../s
 import './HomePage.css';
 
 // Contenido del panel derecho
-const PANELS = { TABLE: 'table', CREATE_ROOM: 'create-room', JOIN_ROOM: 'join-room', WAITING_ROOM: 'waiting-room' };
+const PANELS = {
+  TABLE: 'table',
+  CREATE_ROOM: 'create-room',
+  JOIN_ROOM: 'join-room',
+  WAITING_ROOM: 'waiting-room',
+  STATS: 'stats',
+};
 
 /**
  * Pantalla de inicio (después de iniciar sesión).
@@ -51,8 +58,13 @@ export default function HomePage({ onLoggedOut, onGameStarted }) {
   }, [panel]);
 
   const handleMenuSelect = (option) => {
+    if (option === 'stats') {
+      setMenuSelection(option);
+      setPanel(PANELS.STATS);
+      return;
+    }
     const target = { create: PANELS.CREATE_ROOM, join: PANELS.JOIN_ROOM }[option];
-    if (!target) return; // 'stats' y 'rules' se conectarán cuando existan sus pantallas.
+    if (!target) return; // 'rules' se conectará cuando exista su pantalla.
     setMenuSelection(option);
     // Si ya está en una sala, se queda en la sala de espera (el Lobby no permite dos salas activas).
     setPanel(roomId ? PANELS.WAITING_ROOM : target);
@@ -117,6 +129,13 @@ export default function HomePage({ onLoggedOut, onGameStarted }) {
 
         {panel === PANELS.JOIN_ROOM && (
           <JoinRoomForm userId={user?.userId} userName={userName} onJoined={enterRoom} onClose={() => setPanel(PANELS.TABLE)} />
+        )}
+
+        {panel === PANELS.STATS && (
+          <StatsPanel
+            userId={user?.userId}
+            onClose={() => setPanel(roomId ? PANELS.WAITING_ROOM : PANELS.TABLE)}
+          />
         )}
 
         {panel === PANELS.WAITING_ROOM && roomId && (
