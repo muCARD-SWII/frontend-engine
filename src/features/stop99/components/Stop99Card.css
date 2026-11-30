@@ -1,0 +1,105 @@
+.s99-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 92px;
+  height: 132px;
+  padding: 0;
+  border: 3px solid #f4f5fb;
+  border-radius: 10px;
+  box-shadow: 0 12px 22px rgba(5, 7, 20, 0.45);
+  font-family: var(--font-display);
+  color: #ffffff;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+}
+
+button.s99-card {
+  cursor: pointer;
+}
+
+button.s99-card:hover:not(:disabled),
+button.s99-card:focus-visible {
+  transform: translateY(-10px);
+  box-shadow: 0 18px 28px rgba(5, 7, 20, 0.55);
+}
+
+button.s99-card:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+button.s99-card:disabled {
+  cursor: default;
+}
+
+.s99-card__big {
+  font-size: 44px;
+  line-height: 1;
+}
+
+.s99-card__label {
+  font-size: 14px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* ---- Tipos ---- */
+.s99-card--number {
+  background: #f4f5fb;
+  color: var(--color-text-dark);
+}
+
+.s99-card--subtract {
+  background: var(--card-green);
+}
+
+.s99-card--reverse {
+  background: var(--card-blue);
+}
+
+.s99-card--double-play {
+  background: var(--card-orange);
+  color: var(--color-text-dark);
+}
+
+.s99-card--stop99 {
+  border-color: #5d6185;
+  background: var(--card-black);
+  color: #8e92b5;
+}
+
+button.s99-card--stop99 {
+  cursor: not-allowed;
+}
+
+button.s99-card--stop99:hover {
+  transform: none;
+}
+
+/* ---- Estados ---- */
+.s99-card--danger {
+  box-shadow: 0 0 0 3px var(--color-danger), 0 12px 22px rgba(5, 7, 20, 0.45);
+}
+
+.s99-card__warning {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--color-danger);
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--color-text-dark);
+  transform: translateX(-50%);
+}
+
+.s99-card--pending {
+  transform: translateY(-16px);
+  opacity: 0.7;
+}

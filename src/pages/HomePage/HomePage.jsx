@@ -20,8 +20,9 @@ const PANELS = { TABLE: 'table', CREATE_ROOM: 'create-room', JOIN_ROOM: 'join-ro
  * Pantalla de inicio (después de iniciar sesión).
  * El panel derecho muestra la mesa decorativa, "Crear sala", "Unirse a sala" o la sala de espera.
  * onLoggedOut: se llama cuando el usuario confirma el cierre de sesión.
+ * onGameStarted({ gameId, mode }): la sala pasó a EN_CURSO y hay que abrir la mesa.
  */
-export default function HomePage({ onLoggedOut }) {
+export default function HomePage({ onLoggedOut, onGameStarted }) {
   const [user] = useState(getStoredUser);
   const [roomId, setRoomId] = useState(getCurrentRoomId);
   const [panel, setPanel] = useState(() => (getCurrentRoomId() ? PANELS.WAITING_ROOM : PANELS.TABLE));
@@ -108,13 +109,14 @@ export default function HomePage({ onLoggedOut }) {
         {panel === PANELS.CREATE_ROOM && (
           <CreateRoomForm
             userId={user?.userId}
+            userName={userName}
             onCreated={enterRoom}
             onClose={() => setPanel(PANELS.TABLE)}
           />
         )}
 
         {panel === PANELS.JOIN_ROOM && (
-          <JoinRoomForm userId={user?.userId} onJoined={enterRoom} onClose={() => setPanel(PANELS.TABLE)} />
+          <JoinRoomForm userId={user?.userId} userName={userName} onJoined={enterRoom} onClose={() => setPanel(PANELS.TABLE)} />
         )}
 
         {panel === PANELS.WAITING_ROOM && roomId && (
@@ -124,6 +126,7 @@ export default function HomePage({ onLoggedOut }) {
             userName={userName}
             onLeft={exitRoom}
             onRoomClosed={exitRoom}
+            onGameStarted={onGameStarted}
           />
         )}
       </section>

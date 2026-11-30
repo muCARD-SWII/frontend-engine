@@ -7,6 +7,10 @@ import { getGameMode } from '../utils/gameModes.js';
 import './RoomPanel.css';
 import './WaitingRoom.css';
 
+// Modos que ya tienen mesa de juego en el frontend.
+const MODES_WITH_TABLE = new Set(['STOP99']);
+const hasTable = (mode) => MODES_WITH_TABLE.has(mode);
+
 /** Para el creador: explica qué falta para poder iniciar la partida. */
 function getStartStatus({ room, participants, mode }) {
   const allReady = participants.every((p) => p.listo);
@@ -30,13 +34,21 @@ function getStartStatus({ room, participants, mode }) {
  * - Visitante: "Marcar como listo" y luego espera a que el anfitrión inicie.
  * onLeft: el usuario salió de la sala (o volvió al inicio con la partida en curso).
  * onRoomClosed: la sala ya no existe en el Lobby.
+ * onGameStarted({ gameId, mode }): la sala pasó a EN_CURSO; el Lobby ya creó la partida en el
+ * Game Engine con gameId = id de la sala.
  */
-export default function WaitingRoom({ roomId, userId, userName, onLeft, onRoomClosed }) {
+export default function WaitingRoom({ roomId, userId, userName, onLeft, onRoomClosed, onGameStarted }) {
   const { room, participants, notFound, error, pendingAction, ready, start, leave } = useWaitingRoom(roomId, userId);
 
   useEffect(() => {
     if (notFound) onRoomClosed?.();
   }, [notFound, onRoomClosed]);
+
+  // Cuando el anfitrión inicia, todos los jugadores pasan a la mesa (lo detecta el polling).
+  const startedMode = room?.estado === 'EN_CURSO' ? room.modoJuego : null;
+  useEffect(() => {
+    if (startedMode && hasTable(startedMode)) onGameStarted?.({ gameId: roomId, mode: startedMode });
+  }, [startedMode, roomId, onGameStarted]);
 
   if (!room) {
     return (
@@ -91,7 +103,9 @@ export default function WaitingRoom({ roomId, userId, userName, onLeft, onRoomCl
         {inProgress ? (
           <>
             <p className="room-panel__alert room-panel__alert--success" role="status">
-              ¡La partida comenzó! La sala está en curso.
+              {hasTable(room.modoJuego)
+                ? '¡La partida comenzó! Abriendo la mesa…'
+                : `¡La partida comenzó! La mesa de ${mode?.label ?? room.modoJuego} todavía no está disponible.`}
             </p>
             <button type="button" className="room-panel__text-button" onClick={onLeft}>
               Volver al inicio

@@ -1,0 +1,57 @@
+.turn-banner {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+  padding: 10px 16px;
+  border: 1px solid var(--color-surface-border);
+  border-radius: 10px;
+  background: var(--color-surface);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.turn-banner__dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-text-muted);
+}
+
+.turn-banner--mine {
+  border-color: var(--color-accent);
+  background: #3a3216;
+}
+
+.turn-banner--mine .turn-banner__dot {
+  background: var(--color-accent);
+  animation: turn-banner-pulse 1.4s ease-in-out infinite;
+}
+
+.turn-banner--danger {
+  border-color: rgba(255, 122, 122, 0.5);
+  background: rgba(255, 122, 122, 0.12);
+}
+
+.turn-banner--danger .turn-banner__dot {
+  background: var(--color-danger);
+}
+
+.turn-banner--warning .turn-banner__dot {
+  background: #ffb020;
+  animation: turn-banner-pulse 1s ease-in-out infinite;
+}
+
+@keyframes turn-banner-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .turn-banner__dot {
+    animation: none !important;
+  }
+}

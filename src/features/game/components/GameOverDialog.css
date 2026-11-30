@@ -1,0 +1,66 @@
+.game-over__overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(6, 8, 22, 0.75);
+}
+
+.game-over {
+  width: 100%;
+  max-width: 400px;
+  padding: 28px;
+  border: 1px solid var(--color-surface-border);
+  border-radius: 16px;
+  background: var(--color-bg-hero);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+  text-align: center;
+}
+
+.game-over__title {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-weight: 400;
+  color: var(--color-accent);
+}
+
+.game-over__subtitle {
+  margin: 0 0 18px;
+  color: var(--color-text-muted);
+}
+
+.game-over__ranking {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0 0 22px;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+.game-over__row {
+  display: flex;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.game-over__row--winner {
+  border: 1px solid var(--color-accent);
+}
+
+.game-over__position {
+  min-width: 26px;
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+.game-over__name {
+  font-weight: 600;
+}

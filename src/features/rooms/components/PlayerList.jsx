@@ -4,8 +4,8 @@ const AVATAR_COLORS = ['blue', 'red', 'green', 'yellow'];
 
 /**
  * Lista de jugadores de la sala de espera.
- * El Lobby solo devuelve el usuarioId de cada participante (sin nickname), por eso
- * el usuario actual se muestra con su apodo y los demás como "Jugador N" (orden de llegada).
+ * Cada participante trae su apodo (opcional en el Lobby); si no lo tiene,
+ * se muestra como "Jugador N" (orden de llegada).
  */
 export default function PlayerList({ participants, capacity, creatorId, currentUserId, currentUserName }) {
   const emptySlots = Math.max(0, capacity - participants.length);
@@ -22,8 +22,9 @@ export default function PlayerList({ participants, capacity, creatorId, currentU
       <ul className="player-list__items">
         {participants.map((player, index) => {
           const isMe = player.usuarioId === currentUserId;
-          const name = isMe ? `${currentUserName} (tú)` : `Jugador ${index + 1}`;
-          const initial = (isMe ? currentUserName : 'J').trim().charAt(0).toUpperCase();
+          const baseName = player.apodo || (isMe ? currentUserName : `Jugador ${index + 1}`);
+          const name = isMe ? `${baseName} (tú)` : baseName;
+          const initial = baseName.trim().charAt(0).toUpperCase();
           return (
             <li key={player.usuarioId} className="player-row">
               <span className={`player-row__avatar player-row__avatar--${AVATAR_COLORS[index % AVATAR_COLORS.length]}`}>

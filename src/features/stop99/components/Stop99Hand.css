@@ -1,0 +1,41 @@
+.s99-hand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.s99-hand__cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  padding-top: 14px;
+}
+
+.s99-hand__name {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.s99-hand__empty {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+@media (max-width: 480px) {
+  .s99-hand__cards {
+    gap: 10px;
+  }
+
+  .s99-hand .s99-card {
+    width: 74px;
+    height: 106px;
+  }
+
+  .s99-hand .s99-card__big {
+    font-size: 36px;
+  }
+}

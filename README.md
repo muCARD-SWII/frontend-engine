@@ -7,6 +7,7 @@ Frontend web de muCARD hecho con **React 19 + Vite 8**.
 - Node.js 20.19+ o 22.12+ (requisito de Vite 8)
 - El microservicio **identity-auth-service** corriendo (por defecto en `http://localhost:3001`)
 - El microservicio **lobby** (salas-service) corriendo (por defecto en `http://localhost:8082`)
+- El **Game Engine** corriendo (por defecto en `ws://localhost:8000`) para jugar las partidas
 
 ## Puesta en marcha
 
@@ -20,10 +21,12 @@ Otros comandos: `npm run build` (compila a `dist/`) y `npm run preview` (sirve l
 
 ## Variables de entorno
 
-| Variable                | Por defecto             | Descripción                        |
-| ----------------------- | ----------------------- | ---------------------------------- |
-| `VITE_IDENTITY_API_URL` | `http://localhost:3001` | URL base de identity-auth-service  |
-| `VITE_LOBBY_API_URL`    | `http://localhost:8082` | URL base del Lobby (salas-service) |
+| Variable                  | Por defecto             | Descripción                                                                                           |
+| ------------------------- | ----------------------- | ----------------------------------------------------------------------------------------------------- |
+| `VITE_IDENTITY_API_URL`   | `http://localhost:3001` | URL base de identity-auth-service                                                                     |
+| `VITE_LOBBY_API_URL`      | `http://localhost:8082` | URL base del Lobby (salas-service)                                                                    |
+| `VITE_GAME_ENGINE_WS_URL` | `ws://localhost:8000`   | URL del WebSocket del Game Engine                                                                     |
+| `VITE_GAME_AUTH_MODE`     | `dev`                   | Igual que `AUTH_MODE` del Game Engine: `dev` (token `dev:<userId>:<apodo>`) o `jwt` (JWT de Identity) |
 
 ## Estructura
 
@@ -46,10 +49,13 @@ src/
 │   └── utils/                  # validaciones y mensajes de error
 ├── features/home/components/   # BrandHeader, MainMenu, TableIllustration, ProfileChip
 ├── features/rooms/             # Crear sala y sala de espera (componentes, hooks, modos de juego)
+├── features/game/              # Piezas comunes de las mesas: conexión WebSocket, avisos, turnos, rivales
+├── features/stop99/            # Mesa de Stop99 (cartas, mesa central, mano y reglas de ayuda)
 └── pages/
     ├── LoginPage/              # pantalla de inicio de sesión
     ├── RegisterPage/           # pantalla de registro
-    └── HomePage/               # inicio: menú + panel (mesa, crear sala, sala de espera)
+    ├── HomePage/               # inicio: menú + panel (mesa, crear sala, sala de espera)
+    └── GamePage/               # partida en curso (por ahora solo Stop99)
 ```
 
 ## Login
@@ -77,3 +83,14 @@ Si el correo ya existe, el backend responde `409 EMAIL_ALREADY_IN_USE`.
 - **Marcar como listo** (jugadores que se unieron): `PUT /salas/marcarListo/{id}?usuarioId=`.
 - **Iniciar partida:** `POST /salas/iniciarPartida/{id}?usuarioId=` (solo el creador, con todos listos).
 - **Salir / abandonar:** `DELETE /salas/salirSala/{id}?usuarioId=`.
+
+## Partidas (Game Engine)
+
+- Cuando el anfitrión inicia la sala, el Lobby crea la partida en el Game Engine con **gameId = id de la sala**.
+  Todos los jugadores de la sala de espera lo detectan (polling) y pasan a la mesa.
+- La mesa se conecta a `ws://.../ws/games/{gameId}?token=...` y recibe mensajes `view` (estado de la mesa y
+  mano propia), `event` (avisos) y `error` (jugada rechazada).
+- **Stop99:** jugar una carta envía `{"type":"command","action":"PLAY_CARD","payload":{"cardId":...}}`.
+  Las cartas Stop99 no se pueden jugar; las que te harían pasar de 99 se marcan con "Te pasas".
+- **Abandonar:** envía `LEAVE_GAME`; el servidor cierra la conexión y se vuelve al inicio.
+- Si se corta la conexión se reintenta sola; si recargas la página vuelves a la mesa.

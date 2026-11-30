@@ -1,0 +1,39 @@
+.card-back {
+  display: grid;
+  place-items: center;
+  border: 3px solid #f4f5fb;
+  border-radius: 10px;
+  background: var(--color-surface-deep);
+  box-shadow: 0 10px 20px rgba(5, 7, 20, 0.45);
+}
+
+.card-back--md {
+  width: 88px;
+  height: 124px;
+}
+
+.card-back--sm {
+  width: 58px;
+  height: 40px;
+  border-width: 2px;
+  border-radius: 6px;
+  box-shadow: 0 4px 8px rgba(5, 7, 20, 0.45);
+}
+
+.card-back__inner {
+  display: grid;
+  place-items: center;
+  width: 72%;
+  height: 76%;
+  border: 1px solid var(--color-surface-border);
+  border-radius: 6px;
+  font-size: 26px;
+  color: var(--color-accent);
+}
+
+.card-back--sm .card-back__inner {
+  width: 66%;
+  height: 64%;
+  border-radius: 3px;
+  font-size: 13px;
+}

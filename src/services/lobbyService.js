@@ -5,7 +5,7 @@ import { deleteRequest, getJson, postJson, putJson } from './httpClient.js';
 //
 // SalaRespuestaDTO:          { id, codigo, modoJuego, creadorId, estado, capacidadMaxima,
 //                              fechaCreacion, cantidadParticipantes }
-// ParticipanteRespuestaDTO:  { usuarioId, listo, fechaIngreso }
+// ParticipanteRespuestaDTO:  { usuarioId, apodo, listo, fechaIngreso }
 // Errores:                   { status, error, mensaje, timestamp }
 //
 // El Lobby no valida JWT: identifica al usuario por el usuarioId (userId de Identity).
@@ -13,9 +13,9 @@ import { deleteRequest, getJson, postJson, putJson } from './httpClient.js';
 const BASE = `${LOBBY_API_URL}/salas`;
 const userParam = (usuarioId) => `usuarioId=${encodeURIComponent(usuarioId)}`;
 
-/** POST /salas/crearSala — body { modoJuego, creadorId, capacidadMaxima } → 201 SalaRespuestaDTO */
-export function createRoom({ modoJuego, creadorId, capacidadMaxima }) {
-  return postJson(`${BASE}/crearSala`, { modoJuego, creadorId, capacidadMaxima });
+/** POST /salas/crearSala — body { modoJuego, creadorId, capacidadMaxima, apodo? } → 201 SalaRespuestaDTO */
+export function createRoom({ modoJuego, creadorId, capacidadMaxima, apodo }) {
+  return postJson(`${BASE}/crearSala`, { modoJuego, creadorId, capacidadMaxima, apodo });
 }
 
 /** GET /salas/salaById/{salaId} → 200 SalaRespuestaDTO */
@@ -33,7 +33,11 @@ export function markReady(salaId, usuarioId) {
   return putJson(`${BASE}/marcarListo/${encodeURIComponent(salaId)}?${userParam(usuarioId)}`);
 }
 
-/** POST /salas/iniciarPartida/{salaId}?usuarioId= → 200 SalaRespuestaDTO (estado EN_CURSO) */
+/**
+ * POST /salas/iniciarPartida/{salaId}?usuarioId= → 200 SalaRespuestaDTO (estado EN_CURSO)
+ * El Lobby crea la partida en el Game Engine con gameId = id de la sala.
+ * 502/503 si el Game Engine la rechazó o no respondió (la sala sigue en ESPERANDO).
+ */
 export function startGame(salaId, usuarioId) {
   return postJson(`${BASE}/iniciarPartida/${encodeURIComponent(salaId)}?${userParam(usuarioId)}`);
 }
@@ -43,7 +47,7 @@ export function leaveRoom(salaId, usuarioId) {
   return deleteRequest(`${BASE}/salirSala/${encodeURIComponent(salaId)}?${userParam(usuarioId)}`);
 }
 
-/** POST /salas/unirseSala — body { codigo, usuarioId } → 200 SalaRespuestaDTO (el jugador entra "No listo") */
-export function joinRoom({ codigo, usuarioId }) {
-  return postJson(`${BASE}/unirseSala`, { codigo, usuarioId });
+/** POST /salas/unirseSala — body { codigo, usuarioId, apodo? } → 200 SalaRespuestaDTO (el jugador entra "No listo") */
+export function joinRoom({ codigo, usuarioId, apodo }) {
+  return postJson(`${BASE}/unirseSala`, { codigo, usuarioId, apodo });
 }

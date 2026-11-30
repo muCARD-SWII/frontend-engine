@@ -2,17 +2,42 @@ import { useState } from 'react';
 import LoginPage from './pages/LoginPage/LoginPage.jsx';
 import RegisterPage from './pages/RegisterPage/RegisterPage.jsx';
 import HomePage from './pages/HomePage/HomePage.jsx';
+import GamePage from './pages/GamePage/GamePage.jsx';
 import { hasValidSession } from './services/authStorage.js';
+import { clearCurrentGame, getCurrentGame, saveCurrentGame } from './services/gameStorage.js';
+import { clearCurrentRoomId } from './services/roomStorage.js';
 
 // Navegación simple entre pantallas (sin librería de rutas por ahora).
-const SCREENS = { LOGIN: 'login', REGISTER: 'register', HOME: 'home' };
+const SCREENS = { LOGIN: 'login', REGISTER: 'register', HOME: 'home', GAME: 'game' };
+
+function initialScreen() {
+  if (!hasValidSession()) return SCREENS.LOGIN;
+  return getCurrentGame() ? SCREENS.GAME : SCREENS.HOME;
+}
 
 export default function App() {
-  // Si ya hay un token guardado y sin expirar, se entra directo al inicio.
-  const [screen, setScreen] = useState(() => (hasValidSession() ? SCREENS.HOME : SCREENS.LOGIN));
+  // Con un token vigente se entra directo al inicio, o a la partida si había una abierta.
+  const [screen, setScreen] = useState(initialScreen);
+  const [game, setGame] = useState(getCurrentGame);
 
-  if (screen === SCREENS.HOME) {
-    return <HomePage onLoggedOut={() => setScreen(SCREENS.LOGIN)} />;
+  const openGame = (nextGame) => {
+    saveCurrentGame(nextGame);
+    setGame(nextGame);
+    setScreen(SCREENS.GAME);
+  };
+
+  const exitGame = () => {
+    clearCurrentGame();
+    clearCurrentRoomId();
+    setGame(null);
+    setScreen(SCREENS.HOME);
+  };
+
+  if (screen === SCREENS.GAME && game) {
+    return <GamePage key={game.gameId} game={game} onExit={exitGame} />;
+  }
+  if (screen === SCREENS.HOME || screen === SCREENS.GAME) {
+    return <HomePage onLoggedOut={() => setScreen(SCREENS.LOGIN)} onGameStarted={openGame} />;
   }
   if (screen === SCREENS.REGISTER) {
     return <RegisterPage onGoToLogin={() => setScreen(SCREENS.LOGIN)} />;

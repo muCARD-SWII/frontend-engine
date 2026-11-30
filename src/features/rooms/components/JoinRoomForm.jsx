@@ -11,7 +11,7 @@ import './JoinRoomForm.css';
  * onJoined(sala): se llama con el SalaRespuestaDTO de la sala a la que entró.
  * onClose: botón X.
  */
-export default function JoinRoomForm({ userId, onJoined, onClose }) {
+export default function JoinRoomForm({ userId, userName, onJoined, onClose }) {
   const [code, setCode] = useState('');
   const [fieldError, setFieldError] = useState('');
   const { submit, loading, error, clearError } = useJoinRoom();
@@ -38,7 +38,7 @@ export default function JoinRoomForm({ userId, onJoined, onClose }) {
       return;
     }
 
-    const room = await submit({ codigo: code, usuarioId: userId });
+    const room = await submit({ codigo: code, usuarioId: userId, apodo: userName });
     if (room) onJoined?.(room);
   };
 

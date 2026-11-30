@@ -7,11 +7,11 @@ export function useJoinRoom() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
-  const submit = useCallback(async ({ codigo, usuarioId }) => {
+  const submit = useCallback(async ({ codigo, usuarioId, apodo }) => {
     setLoading(true);
     setError('');
     try {
-      return await joinRoom({ codigo, usuarioId });
+      return await joinRoom({ codigo, usuarioId, apodo });
     } catch (err) {
       setError(getLobbyErrorMessage(err, 'No se pudo unir a la sala.'));
       return null;

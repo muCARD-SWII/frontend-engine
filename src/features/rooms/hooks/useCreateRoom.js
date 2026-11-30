@@ -7,11 +7,11 @@ export function useCreateRoom() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
-  const submit = useCallback(async ({ modoJuego, creadorId, capacidadMaxima }) => {
+  const submit = useCallback(async ({ modoJuego, creadorId, capacidadMaxima, apodo }) => {
     setLoading(true);
     setError('');
     try {
-      return await createRoom({ modoJuego, creadorId, capacidadMaxima });
+      return await createRoom({ modoJuego, creadorId, capacidadMaxima, apodo });
     } catch (err) {
       setError(getLobbyErrorMessage(err, 'No se pudo crear la sala.'));
       return null;

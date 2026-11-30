@@ -16,7 +16,7 @@ const DEFAULT_PLAYERS = 3;
  * onCreated(sala): se llama con el SalaRespuestaDTO de la sala creada.
  * onClose: botón X.
  */
-export default function CreateRoomForm({ userId, onCreated, onClose }) {
+export default function CreateRoomForm({ userId, userName, onCreated, onClose }) {
   const [modeId, setModeId] = useState(DEFAULT_MODE);
   const [players, setPlayers] = useState(DEFAULT_PLAYERS);
   const { submit, loading, error } = useCreateRoom();
@@ -30,7 +30,7 @@ export default function CreateRoomForm({ userId, onCreated, onClose }) {
   const handleSubmit = async (event) => {
     event.preventDefault();
     if (loading) return;
-    const room = await submit({ modoJuego: modeId, creadorId: userId, capacidadMaxima: players });
+    const room = await submit({ modoJuego: modeId, creadorId: userId, capacidadMaxima: players, apodo: userName });
     if (room) onCreated?.(room);
   };
 

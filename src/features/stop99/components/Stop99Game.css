@@ -1,0 +1,133 @@
+.s99-game {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: var(--color-bg-hero);
+}
+
+.s99-game__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  flex: 1;
+}
+
+/* ---------- Mesa ---------- */
+.s99-game__table {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr) 180px;
+  grid-template-rows: auto auto 1fr auto;
+  grid-template-areas:
+    'banner banner banner'
+    'top top top'
+    'left board right'
+    'hand hand hand';
+  gap: 16px 24px;
+  padding: 20px 28px 28px;
+}
+
+.s99-game__banner {
+  grid-area: banner;
+  justify-self: center;
+}
+
+.s99-game__seat--top {
+  grid-area: top;
+  justify-self: center;
+}
+
+.s99-game__seat--left {
+  grid-area: left;
+  align-self: center;
+}
+
+.s99-game__seat--right {
+  grid-area: right;
+  align-self: center;
+}
+
+.s99-game__board {
+  grid-area: board;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+}
+
+.s99-game__hand {
+  grid-area: hand;
+}
+
+/* ---------- Panel lateral ---------- */
+.s99-game__side {
+  border-left: 1px solid var(--color-border-subtle);
+  background: var(--color-bg-panel);
+}
+
+/* ---------- Conectando / error ---------- */
+.s99-game__message {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.s99-game__message h1 {
+  margin: 0;
+  font-size: 26px;
+  color: var(--color-text);
+}
+
+.s99-game__message p {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.s99-game__message .btn {
+  width: auto;
+  min-width: 220px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1100px) {
+  .s99-game__body {
+    grid-template-columns: minmax(0, 1fr) 240px;
+  }
+
+  .s99-game__table {
+    grid-template-columns: 140px minmax(0, 1fr) 140px;
+    padding: 16px;
+  }
+}
+
+@media (max-width: 860px) {
+  .s99-game__body {
+    grid-template-columns: 1fr;
+  }
+
+  .s99-game__table {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      'banner banner'
+      'left right'
+      'top top'
+      'board board'
+      'hand hand';
+  }
+
+  .s99-game__seat--top {
+    justify-self: start;
+  }
+
+  .s99-game__board {
+    min-height: 0;
+  }
+
+  .s99-game__side {
+    border-top: 1px solid var(--color-border-subtle);
+    border-left: 0;
+  }
+}

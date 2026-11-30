@@ -37,6 +37,7 @@
   --card-green: #2fa66c;
   --card-yellow: #f6c41b;
   --card-yellow-ink: #c08a12;
+  --card-orange: #f5a623;
   --card-black: #20212c;
   --card-face: #eef0fa;
 
@@ -70,4 +71,21 @@ body {
 button,
 input {
   font: inherit;
+}
+
+/* Colores de avatar por asiento (sala de espera y mesa de juego) */
+.avatar--blue {
+  background: var(--card-blue);
+}
+
+.avatar--red {
+  background: var(--card-red);
+}
+
+.avatar--green {
+  background: var(--card-green);
+}
+
+.avatar--yellow {
+  background: var(--card-yellow);
 }

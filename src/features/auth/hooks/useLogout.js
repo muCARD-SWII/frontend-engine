@@ -2,6 +2,7 @@ import { useCallback, useState } from 'react';
 import { logout } from '../../../services/authService.js';
 import { clearSession, getToken } from '../../../services/authStorage.js';
 import { clearCurrentRoomId } from '../../../services/roomStorage.js';
+import { clearCurrentGame } from '../../../services/gameStorage.js';
 
 /**
  * Cierra la sesión: avisa al backend (POST /auth/logout) y borra el token del navegador.
@@ -21,6 +22,7 @@ export function useLogout() {
     } finally {
       clearSession();
       clearCurrentRoomId();
+      clearCurrentGame();
       setLoading(false);
     }
   }, []);
