@@ -1,0 +1,15 @@
+.create-room__section {
+  margin-top: 26px;
+}
+
+.create-room__section + .create-room__section {
+  margin-top: 36px;
+}
+
+.create-room .btn {
+  margin-top: 28px;
+}
+
+.create-room .room-panel__alert {
+  margin: 24px 0 -8px;
+}

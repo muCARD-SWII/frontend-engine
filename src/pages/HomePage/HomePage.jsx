@@ -1,25 +1,70 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import BrandHeader from '../../features/home/components/BrandHeader.jsx';
 import MainMenu from '../../features/home/components/MainMenu.jsx';
 import TableIllustration from '../../features/home/components/TableIllustration.jsx';
 import ProfileChip from '../../features/home/components/ProfileChip.jsx';
+import CreateRoomForm from '../../features/rooms/components/CreateRoomForm.jsx';
+import WaitingRoom from '../../features/rooms/components/WaitingRoom.jsx';
 import ConfirmDialog from '../../components/ConfirmDialog/ConfirmDialog.jsx';
 import { LogOutIcon } from '../../components/Icons/Icons.jsx';
 import { useLogout } from '../../features/auth/hooks/useLogout.js';
 import { getStoredUser } from '../../services/authStorage.js';
+import { clearCurrentRoomId, getCurrentRoomId, saveCurrentRoomId } from '../../services/roomStorage.js';
 import './HomePage.css';
+
+// Contenido del panel derecho
+const PANELS = { TABLE: 'table', CREATE_ROOM: 'create-room', WAITING_ROOM: 'waiting-room' };
 
 /**
  * Pantalla de inicio (después de iniciar sesión).
+ * El panel derecho muestra la mesa decorativa, el formulario "Crear sala" o la sala de espera.
  * onLoggedOut: se llama cuando el usuario confirma el cierre de sesión.
  */
 export default function HomePage({ onLoggedOut }) {
   const [user] = useState(getStoredUser);
+  const [roomId, setRoomId] = useState(getCurrentRoomId);
+  const [panel, setPanel] = useState(() => (getCurrentRoomId() ? PANELS.WAITING_ROOM : PANELS.TABLE));
   const [confirmOpen, setConfirmOpen] = useState(false);
   const { submit: logout, loading: loggingOut } = useLogout();
 
+  const stageRef = useRef(null);
+  const firstRender = useRef(true);
+
+  const userName = user?.nickname || 'Jugador';
+
   useEffect(() => {
     document.title = 'muCARD · Inicio';
+  }, []);
+
+  // En móvil el panel queda debajo del menú: al cambiarlo, se desplaza hasta él.
+  useEffect(() => {
+    if (firstRender.current) {
+      firstRender.current = false;
+      return;
+    }
+    if (panel !== PANELS.TABLE && window.matchMedia('(max-width: 960px)').matches) {
+      stageRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }, [panel]);
+
+  const handleMenuSelect = (option) => {
+    if (option === 'create') {
+      // Si ya está en una sala, se queda en la sala de espera (el Lobby no permite dos salas activas).
+      setPanel(roomId ? PANELS.WAITING_ROOM : PANELS.CREATE_ROOM);
+    }
+    // 'join', 'stats' y 'rules' se conectarán cuando existan sus pantallas.
+  };
+
+  const handleRoomCreated = (room) => {
+    saveCurrentRoomId(room.id);
+    setRoomId(room.id);
+    setPanel(PANELS.WAITING_ROOM);
+  };
+
+  const exitRoom = useCallback(() => {
+    clearCurrentRoomId();
+    setRoomId(null);
+    setPanel(PANELS.TABLE);
   }, []);
 
   const handleConfirmLogout = async () => {
@@ -28,13 +73,15 @@ export default function HomePage({ onLoggedOut }) {
     onLoggedOut?.();
   };
 
+  const showTable = panel === PANELS.TABLE;
+
   return (
     <main className="home-page">
       <section className="home-page__menu">
         <BrandHeader />
 
         <div className="home-page__options">
-          <MainMenu />
+          <MainMenu onSelect={handleMenuSelect} />
         </div>
 
         <button type="button" className="home-page__logout" onClick={() => setConfirmOpen(true)}>
@@ -43,13 +90,35 @@ export default function HomePage({ onLoggedOut }) {
         </button>
       </section>
 
-      <section className="home-page__stage">
-        <div className="home-page__illustration">
-          <TableIllustration />
-        </div>
-        <div className="home-page__profile">
-          <ProfileChip name={user?.nickname || 'Jugador'} />
-        </div>
+      <section ref={stageRef} className={`home-page__stage${showTable ? '' : ' home-page__stage--panel'}`}>
+        {showTable && (
+          <>
+            <div className="home-page__illustration">
+              <TableIllustration />
+            </div>
+            <div className="home-page__profile">
+              <ProfileChip name={userName} />
+            </div>
+          </>
+        )}
+
+        {panel === PANELS.CREATE_ROOM && (
+          <CreateRoomForm
+            userId={user?.userId}
+            onCreated={handleRoomCreated}
+            onClose={() => setPanel(PANELS.TABLE)}
+          />
+        )}
+
+        {panel === PANELS.WAITING_ROOM && roomId && (
+          <WaitingRoom
+            roomId={roomId}
+            userId={user?.userId}
+            userName={userName}
+            onLeft={exitRoom}
+            onRoomClosed={exitRoom}
+          />
+        )}
       </section>
 
       <ConfirmDialog

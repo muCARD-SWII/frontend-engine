@@ -1,0 +1,19 @@
+.waiting-room__code {
+  margin: 24px 0 22px;
+}
+
+.waiting-room__actions {
+  margin-top: 24px;
+}
+
+.waiting-room__loading {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+/* "Iniciar partida" deshabilitado: gris como en el diseño (no amarillo apagado) */
+.waiting-room .btn--primary:disabled:not([aria-busy]) {
+  background: var(--color-chip-bg);
+  color: var(--color-text-muted);
+  opacity: 1;
+}

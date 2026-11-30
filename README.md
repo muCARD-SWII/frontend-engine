@@ -6,6 +6,7 @@ Frontend web de muCARD hecho con **React 19 + Vite 8**.
 
 - Node.js 20.19+ o 22.12+ (requisito de Vite 8)
 - El microservicio **identity-auth-service** corriendo (por defecto en `http://localhost:3001`)
+- El microservicio **lobby** (salas-service) corriendo (por defecto en `http://localhost:8082`)
 
 ## Puesta en marcha
 
@@ -19,9 +20,10 @@ Otros comandos: `npm run build` (compila a `dist/`) y `npm run preview` (sirve l
 
 ## Variables de entorno
 
-| Variable                | Por defecto             | Descripción                       |
-| ----------------------- | ----------------------- | --------------------------------- |
-| `VITE_IDENTITY_API_URL` | `http://localhost:3001` | URL base de identity-auth-service |
+| Variable                | Por defecto             | Descripción                        |
+| ----------------------- | ----------------------- | ---------------------------------- |
+| `VITE_IDENTITY_API_URL` | `http://localhost:3001` | URL base de identity-auth-service  |
+| `VITE_LOBBY_API_URL`    | `http://localhost:8082` | URL base del Lobby (salas-service) |
 
 ## Estructura
 
@@ -31,17 +33,23 @@ src/
 ├── styles/global.css           # variables de color, tipografías y reset
 ├── config/env.js               # lectura de variables de entorno
 ├── services/
-│   ├── httpClient.js           # fetch + ApiError
-│   ├── authService.js          # POST /auth/login y POST /auth/register
-│   └── authStorage.js          # guarda token y usuario en localStorage
-├── components/                 # UI reutilizable: Logo, Button, TextField, PasswordField, Divider, Icons
+│   ├── httpClient.js           # fetch + ApiError (GET, POST, PUT, DELETE)
+│   ├── authService.js          # /auth/login, /auth/register, /auth/logout
+│   ├── authStorage.js          # guarda token y usuario en localStorage
+│   ├── lobbyService.js         # endpoints /salas del Lobby
+│   └── roomStorage.js          # recuerda la sala actual
+├── components/                 # UI reutilizable: Logo, Button, TextField, PasswordField, Divider, Icons,
+│                               #   PlayingCard, WildCard, ConfirmDialog
 ├── features/auth/
-│   ├── components/             # AuthLayout, AuthHero, CardFan, PlayingCard, LoginForm, RegisterForm, GoogleButton
-│   ├── hooks/                  # useLogin, useRegister (carga / error / resultado)
+│   ├── components/             # AuthLayout, AuthHero, CardFan, LoginForm, RegisterForm, GoogleButton
+│   ├── hooks/                  # useLogin, useRegister, useLogout
 │   └── utils/                  # validaciones y mensajes de error
+├── features/home/components/   # BrandHeader, MainMenu, TableIllustration, ProfileChip
+├── features/rooms/             # Crear sala y sala de espera (componentes, hooks, modos de juego)
 └── pages/
     ├── LoginPage/              # pantalla de inicio de sesión
-    └── RegisterPage/           # pantalla de registro
+    ├── RegisterPage/           # pantalla de registro
+    └── HomePage/               # inicio: menú + panel (mesa, crear sala, sala de espera)
 ```
 
 ## Login
@@ -57,3 +65,13 @@ Usa `POST {VITE_IDENTITY_API_URL}/auth/register` con `{ email, password, nicknam
 La respuesta `201` trae `{ token, user, recoveryCode }`: la sesión se guarda igual que en el login y el
 `recoveryCode` (6 dígitos) se muestra una sola vez para que el usuario lo guarde.
 Si el correo ya existe, el backend responde `409 EMAIL_ALREADY_IN_USE`.
+
+## Salas (Lobby)
+
+- **Crear sala:** `POST /salas/crearSala` con `{ modoJuego, creadorId, capacidadMaxima }`. Los límites de
+  jugadores son los de `SalaService`: Solo 3, SixSeven y Stop99 de 2 a 6.
+- **Sala de espera:** consulta `GET /salas/salaById/{id}` y `GET /salas/participantes/{id}` cada 3 segundos
+  (el Lobby no tiene WebSocket).
+- **Iniciar partida:** `POST /salas/iniciarPartida/{id}?usuarioId=` (solo el creador, con todos listos).
+- **Salir:** `DELETE /salas/salirSala/{id}?usuarioId=`.
+- El Lobby no devuelve el nombre de los participantes: los demás jugadores se muestran como "Jugador N".

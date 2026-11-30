@@ -61,6 +61,13 @@
   bottom: 32px;
 }
 
+/* Panel derecho mostrando un formulario (crear sala / sala de espera) */
+.home-page__stage--panel {
+  justify-content: flex-start;
+  overflow: visible;
+  padding: 48px 86px 48px 56px;
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 1180px) {
   .home-page__illustration {
@@ -104,5 +111,9 @@
   .home-page__profile {
     position: static;
     margin-top: 8px;
+  }
+
+  .home-page__stage--panel {
+    padding: 28px 20px 40px;
   }
 }

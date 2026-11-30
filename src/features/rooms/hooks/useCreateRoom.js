@@ -1,0 +1,24 @@
+import { useCallback, useState } from 'react';
+import { createRoom } from '../../../services/lobbyService.js';
+import { getLobbyErrorMessage } from '../utils/lobbyErrorMessages.js';
+
+/** Crea una sala en el Lobby (POST /salas/crearSala). */
+export function useCreateRoom() {
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
+
+  const submit = useCallback(async ({ modoJuego, creadorId, capacidadMaxima }) => {
+    setLoading(true);
+    setError('');
+    try {
+      return await createRoom({ modoJuego, creadorId, capacidadMaxima });
+    } catch (err) {
+      setError(getLobbyErrorMessage(err, 'No se pudo crear la sala.'));
+      return null;
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  return { submit, loading, error };
+}
