@@ -80,7 +80,7 @@ export const RULES = {
   },
 
   SIXSEVEN: {
-    objective: 'ser el primero en llegar a la meta de puntos (por ejemplo, 200). La partida se juega por rondas.',
+    objective: 'ser el primero en llegar a la meta de puntos (por ejemplo, 2000). La partida se juega por rondas.',
     facts: [
       { value: '2 a 4', label: 'jugadores' },
       { value: '0', label: 'cartas al empezar' },
