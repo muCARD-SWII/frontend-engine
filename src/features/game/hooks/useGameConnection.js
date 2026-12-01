@@ -126,6 +126,19 @@ export function useGameConnection({ gameId, token, onEvent, onError, onChat }) {
         return commandId;
     }, []);
 
+    /** Envía {"type":"command", commandId, action, payload}. Devuelve el commandId o null si no hay conexión. */
+    const sendCommand = useCallback((action, payload) => {
+        const ws = wsRef.current;
+        if (!ws || ws.readyState !== WebSocket.OPEN) return null;
+        const commandId = newCommandId();
+        ws.send(JSON.stringify({ type: "command", commandId, action, ...(payload ? { payload } : {}) }));
+        if (action !== "LEAVE_GAME") {
+            pendingRef.current = commandId;
+            setPendingCommandId(commandId);
+        }
+        return commandId;
+    }, []);
+
     /** Abandona la partida (LEAVE_GAME). El servidor responde cerrando la conexión con 1000. */
     const leave = useCallback(
         () => sendCommand("LEAVE_GAME") !== null,
