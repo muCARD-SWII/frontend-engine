@@ -87,6 +87,15 @@ La respuesta `201` trae `{ token, user, recoveryCode }`: la sesión se guarda ig
 `recoveryCode` (6 dígitos) se muestra una sola vez para que el usuario lo guarde.
 Si el correo ya existe, el backend responde `409 EMAIL_ALREADY_IN_USE`.
 
+## Contraseña para cuentas de Google
+
+Las cuentas creadas con Google no tienen contraseña ni código de recuperación (`authMethods` sin `local`).
+Al entrar al inicio aparece una ventana obligatoria para crear la contraseña (`POST /auth/set-password` con
+`{ password }` y el token); el identity responde `{ user, recoveryCode }` y la ventana muestra el código,
+que hay que confirmar que se guardó antes de continuar. Desde ahí la cuenta entra también con correo y
+contraseña, y puede usar "¿Olvidaste tu contraseña?". Requiere el identity con el commit que entrega el
+código en `set-password` (rama `tailscale-setup`).
+
 ## Recuperar contraseña
 
 "¿Olvidaste tu contraseña?" (en el login) abre un formulario con correo, código de recuperación

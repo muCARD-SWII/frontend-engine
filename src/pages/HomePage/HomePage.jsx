@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import BrandHeader from '../../features/home/components/BrandHeader.jsx';
 import MainMenu from '../../features/home/components/MainMenu.jsx';
 import TableIllustration from '../../features/home/components/TableIllustration.jsx';
+import SetPasswordDialog from '../../features/auth/components/SetPasswordDialog.jsx';
 import ProfileChip from '../../features/home/components/ProfileChip.jsx';
 import CreateRoomForm from '../../features/rooms/components/CreateRoomForm.jsx';
 import JoinRoomForm from '../../features/rooms/components/JoinRoomForm.jsx';
@@ -31,6 +32,8 @@ const PANELS = {
  */
 export default function HomePage({ onLoggedOut, onGameStarted, onOpenStats, onOpenRules }) {
   const [user, setUser] = useState(getStoredUser);
+  // Cuentas creadas solo con Google: no tienen contraseña ni código de recuperación.
+  const needsPassword = Array.isArray(user?.authMethods) && !user.authMethods.includes('local');
   const [roomId, setRoomId] = useState(getCurrentRoomId);
   const [panel, setPanel] = useState(() => (getCurrentRoomId() ? PANELS.WAITING_ROOM : PANELS.TABLE));
   const [menuSelection, setMenuSelection] = useState('create');
@@ -156,6 +159,7 @@ export default function HomePage({ onLoggedOut, onGameStarted, onOpenStats, onOp
         onConfirm={handleConfirmLogout}
         onCancel={() => setConfirmOpen(false)}
       />
+      {needsPassword && <SetPasswordDialog onDone={setUser} />}
     </main>
   );
 }
