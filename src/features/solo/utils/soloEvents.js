@@ -23,8 +23,14 @@ export function describeSoloEvent(event, { nameOf, myId }) {
       return isMe ? { text: 'Perdiste tu turno.', tone: 'danger' } : { text: `${who} pierde su turno.`, tone: 'info' };
     case 'SOLO':
       return isMe
-        ? { text: '¡Cantaste SOLO!', tone: 'success' }
-        : { text: `¡${who} cantó SOLO! Le queda una carta.`, tone: 'warning' };
+        ? { text: p.early ? '¡Cantaste SOLO antes de jugar!' : '¡Cantaste SOLO!', tone: 'success' }
+        : { text: p.early ? `¡${who} cantó SOLO!` : `¡${who} cantó SOLO! Le queda una carta.`, tone: 'warning' };
+    case 'SOLO_CAUGHT': {
+      const by = nameOf(p.caughtBy);
+      if (isMe) return { text: `¡${by} te pilló sin cantar SOLO! Robas 2 cartas.`, tone: 'danger' };
+      if (p.caughtBy === myId) return { text: `¡Pillaste a ${who}! Roba 2 cartas.`, tone: 'success' };
+      return { text: `¡${by} pilló a ${who}! Roba 2 cartas.`, tone: 'warning' };
+    }
     case 'CARD_DRAWN':
       return null;
     default:
@@ -41,6 +47,6 @@ export const SOLO_ERROR_MESSAGES = {
   ALREADY_DRAWN: 'Ya robaste una carta en este turno.',
   MUST_DRAW_BEFORE_PASS: 'Para pasar el turno primero tienes que robar.',
   ONLY_DRAWN_CARD_PLAYABLE: 'Después de robar solo puedes jugar la carta que robaste, o pasar.',
-  SOLO_NOT_APPLICABLE: 'Solo puedes cantar ¡SOLO! cuando te queda una carta.',
+  SOLO_NOT_APPLICABLE: 'Ya no se puede cantar ¡SOLO!',
   DRAW_FOUR_NOT_ALLOWED: 'No puedes jugar +4 si tienes una carta del color actual.',
 };
