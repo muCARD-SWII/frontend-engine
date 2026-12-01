@@ -9,6 +9,7 @@ import GameOverDialog from './GameOverDialog.jsx';
 import { FINAL_CLOSE_CODES } from '../utils/gameErrors.js';
 import { seatColor } from '../utils/turnQueue.js';
 import './GameScreen.css';
+import GameChat from './GameChat.jsx';
 
 /** Posición de los rivales alrededor de la mesa según cuántos son (en orden de turno después de ti). */
 const SEAT_AREAS = { 1: ['top'], 2: ['left', 'right'], 3: ['left', 'top', 'right'] };
@@ -163,6 +164,7 @@ export default function GameScreen({
       </div>
 
       <GameToasts toasts={session.toasts} onDismiss={session.dismiss} />
+      <GameChat session={session} />
 
       <ConfirmDialog
         open={session.confirmLeave}
