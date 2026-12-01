@@ -5,7 +5,7 @@ import './SoloHand.css';
 /**
  * Mano del jugador y acciones del turno.
  * - playableIds: cartas que se pueden jugar ahora (resaltadas); el resto se apaga en tu turno.
- * - actions: 'draw' (robar), 'pass' (pasar tras robar) o 'solo' (cantar ¡SOLO! / terminar sin cantar).
+ * - actions: 'draw' (robar) o 'pass' (pasar tras robar).
  */
 export default function SoloHand({
   cards,
@@ -18,7 +18,6 @@ export default function SoloHand({
   onPlay,
   onDraw,
   onPass,
-  onSolo,
   playerName,
 }) {
   return (
@@ -54,17 +53,6 @@ export default function SoloHand({
           <Button variant="secondary" onClick={onPass} disabled={pending}>
             Pasar turno
           </Button>
-        </div>
-      )}
-
-      {actions === 'solo' && (
-        <div className="solo-hand__actions solo-hand__actions--solo">
-          <button type="button" className="solo-hand__solo" onClick={onSolo} disabled={pending}>
-            ¡SOLO!
-          </button>
-          <button type="button" className="solo-hand__skip-solo" onClick={onPass} disabled={pending}>
-            Terminar sin cantar (robas 2 cartas)
-          </button>
         </div>
       )}
 

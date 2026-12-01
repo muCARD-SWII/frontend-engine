@@ -3,6 +3,7 @@ import GameScreen from '../../game/components/GameScreen.jsx';
 import { useGameSession } from '../../game/hooks/useGameSession.js';
 import SoloBoard from './SoloBoard.jsx';
 import SoloHand from './SoloHand.jsx';
+import SoloCallButton from './SoloCallButton.jsx';
 import ColorPickerDialog from './ColorPickerDialog.jsx';
 import { cardLabel, isPlayable, isWild } from '../utils/soloRules.js';
 import { describeSoloEvent, SOLO_ERROR_MESSAGES } from '../utils/soloEvents.js';
@@ -12,7 +13,6 @@ const DRAW_GROUP_MS = 250;
 /**
  * Mesa de Solo conectada al Game Engine por WebSocket.
  * Modos del jugador: IN_TURN (jugar o robar), DRAWN (jugar la robada o pasar),
- * SOLO_PENDING (cantar ¡SOLO! o terminar el turno con penalización), WAITING, LEFT, FINISHED.
  * Acciones: PLAY_CARD { cardId, chosenColor? }, DRAW_CARD, PASS_TURN, CALL_SOLO y LEAVE_GAME.
  */
 export default function SoloGame({ gameId, user, onExit }) {
@@ -90,7 +90,14 @@ export default function SoloGame({ gameId, user, onExit }) {
   }, [mode, hand]);
 
   const live = status === 'open' && !finished;
-  const myTurn = live && (mode === 'IN_TURN' || mode === 'DRAWN' || mode === 'SOLO_PENDING');
+  const myTurn = live && (mode === 'IN_TURN' || mode === 'DRAWN');
+
+  const soloExposed = table?.soloExposed ?? null;
+  const iAmExposed = Boolean(soloExposed) && soloExposed === session.myId;
+  const canPrecall = myTurn && hand.length === 2 && !table?.soloPrecalled && !soloExposed;
+  const canCatch = live && mode !== 'LEFT' && Boolean(soloExposed) && !iAmExposed;
+  const showSolo = canPrecall || (live && iAmExposed) || canCatch;
+  const soloLabel = canCatch ? `¡SOLO! a ${nameOf(soloExposed)}` : '¡SOLO!';
 
   const playableIds = useMemo(() => {
     if (!table || !live) return new Set();
@@ -145,17 +152,18 @@ export default function SoloGame({ gameId, user, onExit }) {
       banner = playableIds.size
         ? { tone: 'mine', text: 'Tu turno · juega una carta que coincida o roba del mazo' }
         : { tone: 'mine', text: 'Tu turno · no tienes jugada: roba una carta' };
+      if (canPrecall) banner.text += ' · si vas a quedarte con 1 carta, canta ¡SOLO! antes de jugar';
     } else if (mode === 'DRAWN') {
       actions = 'pass';
       banner = { tone: 'mine', text: 'Robaste una carta que puedes jugar: juégala o pasa el turno' };
-    } else if (mode === 'SOLO_PENDING') {
-      actions = 'solo';
-      banner = { tone: 'mine', text: '¡Te queda una carta! Pulsa ¡SOLO! para terminar tu turno' };
     } else {
       banner = { tone: 'neutral', text: `Turno de ${nameOf(table.currentTurn)}` };
     }
   }
   if (!myTurn) actions = null;
+  if (table && live && iAmExposed) {
+    banner = { tone: 'mine', text: '¡Te queda 1 carta! Canta ¡SOLO! antes de que te pillen' };
+  }
 
   return (
     <>
@@ -187,7 +195,6 @@ export default function SoloGame({ gameId, user, onExit }) {
               onPlay={handlePlay}
               onDraw={handleDraw}
               onPass={handlePass}
-              onSolo={handleSolo}
               playerName={me ? `${me.username} (tú)` : 'Tú'}
             />
           )
@@ -210,6 +217,14 @@ export default function SoloGame({ gameId, user, onExit }) {
           playCard(card, color);
         }}
         onCancel={() => setWildCard(null)}
+      />
+
+      <SoloCallButton
+        visible={showSolo}
+        label={soloLabel}
+        urgent={canCatch || iAmExposed}
+        disabled={pending}
+        onClick={handleSolo}
       />
     </>
   );
