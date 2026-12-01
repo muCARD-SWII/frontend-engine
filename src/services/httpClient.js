@@ -48,6 +48,7 @@ export async function request(method, url, { data, token } = {}) {
 
 export const getJson = (url, options) => request('GET', url, options);
 export const putJson = (url, data, options) => request('PUT', url, { ...options, data });
+export const patchJson = (url, data, options) => request('PATCH', url, { ...options, data });
 export const deleteRequest = (url, options) => request('DELETE', url, options);
 
 /** POST con cuerpo JSON opcional (se mantiene la firma usada por authService). */
