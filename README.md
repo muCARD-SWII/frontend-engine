@@ -94,6 +94,13 @@ Si el correo ya existe, el backend responde `409 EMAIL_ALREADY_IN_USE`.
 Usa `POST /auth/recover` con `{ email, codeId, newPassword }`. Si sale bien, el código usado deja de
 servir y se muestra el nuevo (`newRecoveryCode`) para que el usuario lo guarde.
 
+## Cambiar el apodo
+
+En el inicio, el lápiz junto a la tarjeta del jugador permite cambiar el apodo (3 a 20 caracteres).
+Usa `PATCH {VITE_IDENTITY_API_URL}/users/me` con `{ nickname }` y el header `Authorization: Bearer <token>`;
+la respuesta actualiza el usuario guardado en `localStorage`. Las estadísticas no se pierden porque el
+Lobby las guarda por `userId`, que no cambia. Las salas nuevas usan el apodo nuevo.
+
 ## Salas (Lobby)
 
 - **Crear sala:** `POST /salas/crearSala` con `{ modoJuego, creadorId, capacidadMaxima }`. Los límites de

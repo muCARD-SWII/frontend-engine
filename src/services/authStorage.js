@@ -14,6 +14,15 @@ export function saveSession({ token, user }) {
   }
 }
 
+/** Actualiza los datos guardados del usuario (p. ej. tras cambiar el apodo). */
+export function saveStoredUser(user) {
+  try {
+    localStorage.setItem(USER_KEY, JSON.stringify(user));
+  } catch {
+    // almacenamiento no disponible: el cambio se ve hasta recargar
+  }
+}
+
 export function getToken() {
   try {
     return localStorage.getItem(TOKEN_KEY);

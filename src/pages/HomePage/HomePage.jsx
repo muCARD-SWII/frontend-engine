@@ -30,7 +30,7 @@ const PANELS = {
  * onOpenRules: abre la página ¿Cómo jugar?
  */
 export default function HomePage({ onLoggedOut, onGameStarted, onOpenStats, onOpenRules }) {
-  const [user] = useState(getStoredUser);
+  const [user, setUser] = useState(getStoredUser);
   const [roomId, setRoomId] = useState(getCurrentRoomId);
   const [panel, setPanel] = useState(() => (getCurrentRoomId() ? PANELS.WAITING_ROOM : PANELS.TABLE));
   const [menuSelection, setMenuSelection] = useState('create');
@@ -116,7 +116,7 @@ export default function HomePage({ onLoggedOut, onGameStarted, onOpenStats, onOp
               <TableIllustration />
             </div>
             <div className="home-page__profile">
-              <ProfileChip name={userName} onClick={onOpenStats} />
+              <ProfileChip name={userName} onClick={onOpenStats} onNicknameChange={setUser} />
             </div>
           </>
         )}
