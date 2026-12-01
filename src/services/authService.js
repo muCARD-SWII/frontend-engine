@@ -46,6 +46,16 @@ export function recoverPassword({ email, code, newPassword }) {
 }
 
 /**
+ * Crear contraseña en una cuenta creada con Google (que no tiene).
+ * Endpoint: POST /auth/set-password   Header: Authorization: Bearer <token>
+ * Body:     { password }
+ * 200:      { user, recoveryCode }   409: { code: "PASSWORD_ALREADY_SET" }
+ */
+export function setPassword(token, password) {
+  return postJson(`${IDENTITY_API_URL}/auth/set-password`, { password }, { token });
+}
+
+/**
  * Logout contra identity-auth-service (stateless: el servidor no guarda sesiones).
  * Endpoint: POST /auth/logout
  * Header:   Authorization: Bearer <token>
